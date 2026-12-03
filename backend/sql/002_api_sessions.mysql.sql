@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS ApiSessions (
+    TokenHash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    UserID INT NOT NULL,
+    ExpiresAt TIMESTAMP NOT NULL,
+    INDEX (UserID, ExpiresAt),
+    FOREIGN KEY (UserID) REFERENCES Users(UserID) ON DELETE CASCADE
+);

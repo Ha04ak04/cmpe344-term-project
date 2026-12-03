@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import test from 'node:test';
+import { createApi } from '../src/api.js';
+import { hashPassword } from '../src/auth.js';
+
+async function start(t, db) {
+  const server = createApi(db, 'http://localhost:5173');
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  return (path, options) => fetch('http://127.0.0.1:' + server.address().port + path, options);
+}
+
+test('health, readiness, and frontend preflight', async t => {
+  const call = await start(t, null);
+  assert.equal((await call('/api/health')).status, 200);
+  assert.equal((await call('/api/ready')).status, 503);
+  const options = await call('/api/complaints', {
+    method: 'OPTIONS',
+    headers: { Origin: 'http://localhost:5173' },
+  });
+  assert.equal(options.status, 204);
+  assert.equal(options.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+});
+
+test('citizen signs in, submits under their own identity, and signs out', async t => {
+  const password = 'testing-password-only';
+  const PasswordHash = await hashPassword(password);
+  const user = { UserID: 1, Usertype: 'CITIZEN', CitizenID: 8 };
+  let tokenHash;
+  const db = {
+    async execute(sql, params) {
+      if (sql.startsWith('SELECT UserID')) return [[{ UserID: 1, PasswordHash }]];
+      if (sql.startsWith('DELETE FROM ApiSessions WHERE UserID')) return [{}];
+      if (sql.startsWith('INSERT INTO ApiSessions')) {
+        [tokenHash] = params;
+        return [{ affectedRows: 1 }];
+      }
+      if (sql.startsWith('SELECT u.UserID')) return [params[0] === tokenHash ? [user] : []];
+      if (sql.startsWith('INSERT INTO Complaints')) {
+        assert.deepEqual(params, [12, 8, null, null, 'Street light', 'Pending']);
+        return [{}];
+      }
+      if (sql.includes('FROM Complaints')) {
+        assert.match(sql, /ComplaintID = \? AND CitizenID = \?/);
+        assert.deepEqual(params, [99, 8]);
+        return [[]];
+      }
+      if (sql.startsWith('DELETE FROM ApiSessions WHERE TokenHash')) {
+        assert.equal(params[0], tokenHash);
+        tokenHash = undefined;
+        return [{}];
+      }
+      assert.fail(sql);
+    },
+  };
+  const call = await start(t, db);
+  const json = (body, options = {}) => ({
+    method: 'POST',
+    body: JSON.stringify(body),
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+  });
+  assert.equal((await call('/api/complaints')).status, 401);
+  assert.equal((await call('/api/auth/login', json({ email: 'test@example.com', password: 'wrong' }))).status, 401);
+  const login = await call('/api/auth/login', json({ email: 'test@example.com', password }));
+  assert.equal(login.status, 200);
+  const { token } = await login.json();
+  assert.notEqual(token, tokenHash);
+  const headers = { Authorization: 'Bearer ' + token };
+  assert.equal((await call('/api/auth/me', { headers })).status, 200);
+  const created = await call('/api/complaints', json({
+    complaintId: 12, complaintText: 'Street light', citizenId: 9, workerId: 3, status: 'Closed',
+  }, { headers }));
+  assert.equal(created.status, 201);
+  assert.equal(created.headers.get('location'), '/api/complaints/12');
+  assert.equal((await call('/api/complaints/99', { headers })).status, 404);
+  assert.equal((await call('/api/complaints/12', { method: 'DELETE', headers })).status, 403);
+  assert.equal((await call('/api/stats/category-volume', { headers })).status, 403);
+  assert.equal((await call('/api/auth/logout', { method: 'POST', headers })).status, 200);
+  assert.equal((await call('/api/auth/me', { headers })).status, 401);
+});
+
+test('worker can complete only their assigned repair', async t => {
+  const db = {
+    async execute(sql, params) {
+      if (sql.startsWith('SELECT u.UserID')) return [[{ Usertype: 'WORKER', WorkerID: 9 }]];
+      assert.match(sql, /WHERE RepairID = \? AND WorkerID = \?/);
+      assert.equal(params[2], 9);
+      return [{ affectedRows: params[1] === 11 ? 1 : 0 }];
+    },
+  };
+  const call = await start(t, db);
+  const options = {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'Completed' }),
+    headers: { Authorization: 'Bearer ' + 'x'.repeat(43), 'Content-Type': 'application/json' },
+  };
+  assert.equal((await call('/api/repairs/11', options)).status, 200);
+  assert.equal((await call('/api/repairs/12', options)).status, 404);
+});
