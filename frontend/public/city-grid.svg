@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="120" y1="0" x2="650" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8" stop-opacity=".18"/><stop offset=".62" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="0" y1="100" y2="322" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8" stop-opacity=".20"/><stop offset="1" stop-color="#0b1828" stop-opacity=".92"/></linearGradient>
+    <pattern id="windows" width="15" height="16" patternUnits="userSpaceOnUse"><path d="M4 5h4" stroke="#71cbe9" stroke-opacity=".37" stroke-width="2" stroke-linecap="round"/></pattern>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" stroke="#7dd3fc" stroke-opacity=".10"/></pattern>
+  </defs>
+  <path fill="url(#grid)" d="M30 0h660v322H30z"/>
+  <g stroke="#38bdf8" stroke-opacity=".24"><path d="M20 319h680M4 344h712M0 372h720M320 299l-120 81m155-81-33 81m69-81 57 81m-19-81 146 81m-107-81 233 81m-423-81L66 380"/></g>
+  <path id="buildings" d="M77 320v-65l36-18 25 14v69m0 0V206l45-24 30 18v120m0 0V165l48-25 34 19v161m0 0V213l42-24 28 16v115m0 0V105l62-34 40 23v226m0 0V179l48-27 35 19v149m0 0V226l40-23 31 16v101m0 0v-62l31-17 26 15v64Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" stroke-linejoin="round"/>
+  <use href="#buildings" style="fill:url(#windows);stroke:none"/>
+  <path d="M183 182v138m78-180v180m76-131v131m90-249v249m88-168v168m75-117v117M427 71V37" stroke="url(#edge)" stroke-opacity=".54"/>
+  <path d="M113 237v-46l70-50v-22h78l76 35 90-36 88 34 75-38v89l62 38" stroke="url(#edge)" stroke-dasharray="4 5"/>
+  <g fill="#8de9ff"><circle cx="183" cy="119" r="3"/><circle cx="261" cy="119" r="3"/><circle cx="427" cy="37" r="3"/><circle cx="515" cy="152" r="3"/><circle cx="590" cy="114" r="3"/><circle cx="652" cy="241" r="3"/></g>
+</svg>
