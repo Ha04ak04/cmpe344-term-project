@@ -1,0 +1,101 @@
+
+USERS(
+    UserID,
+    Username,
+    PasswordHash,
+    Email,
+    CreatedAt,
+    UpdatedAt,
+    Usertype
+)
+PK: UserID
+UNIQUE: Email
+
+
+CITIZENS(
+    CitizenID,
+    UserID,
+    FirstName,
+    LastName,
+    DateOfBirth,
+    Address,
+    PhoneNumber
+)
+PK: CitizenID
+FK: UserID REFERENCES USERS(UserID)
+UNIQUE: UserID
+
+
+WORKERS(
+    WorkerID,
+    UserID,
+    FirstName,
+    LastName,
+    Department,
+    HireDate,
+    Specialization
+)
+PK: WorkerID
+FK: UserID REFERENCES USERS(UserID)
+UNIQUE: UserID
+
+
+EMPLOYEES(
+    EmployeeID,
+    UserID,
+    FirstName,
+    LastName,
+    Position,
+    HireDate
+)
+PK: EmployeeID
+FK: UserID REFERENCES USERS(UserID)
+UNIQUE: UserID
+
+
+CATEGORIES(
+    CategoryID,
+    CategoryName,
+    Description
+)
+PK: CategoryID
+UNIQUE: CategoryName
+
+
+COMPLAINTS(
+    ComplaintID,
+    CitizenID,
+    WorkerID,
+    EmployeeID,
+    ComplaintText,
+    Status,
+    CreatedAt,
+    UpdatedAt
+)
+PK: ComplaintID
+FK: CitizenID REFERENCES CITIZENS(CitizenID)
+FK: WorkerID REFERENCES WORKERS(WorkerID)
+FK: EmployeeID REFERENCES EMPLOYEES(EmployeeID)
+
+
+COMPLAINTCATEGORIES(
+    ComplaintID,
+    CategoryID
+)
+PK: (ComplaintID, CategoryID)
+FK: ComplaintID REFERENCES COMPLAINTS(ComplaintID)
+FK: CategoryID REFERENCES CATEGORIES(CategoryID)
+
+
+REPAIRS(
+    RepairID,
+    ComplaintID,
+    WorkerID,
+    RepairDescription,
+    Status,
+    CreatedAt,
+    UpdatedAt
+)
+PK: RepairID
+FK: ComplaintID REFERENCES COMPLAINTS(ComplaintID)
+FK: WorkerID REFERENCES WORKERS(WorkerID)
