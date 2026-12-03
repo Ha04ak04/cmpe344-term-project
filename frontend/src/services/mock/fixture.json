@@ -1,0 +1,1408 @@
+{
+  "Users": [
+    {
+      "UserID": 2924,
+      "Username": "ahmed48",
+      "Email": "ahmed48@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-01T00:00:00Z",
+      "UpdatedAt": "2025-12-01T00:00:00Z"
+    },
+    {
+      "UserID": 1509,
+      "Username": "sara91",
+      "Email": "sara91@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-02T00:00:00Z",
+      "UpdatedAt": "2025-12-02T00:00:00Z"
+    },
+    {
+      "UserID": 5606,
+      "Username": "mohammed74",
+      "Email": "mohammed74@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-03T00:00:00Z",
+      "UpdatedAt": "2025-12-03T00:00:00Z"
+    },
+    {
+      "UserID": 5112,
+      "Username": "lina87",
+      "Email": "lina87@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-04T00:00:00Z",
+      "UpdatedAt": "2025-12-04T00:00:00Z"
+    },
+    {
+      "UserID": 4757,
+      "Username": "omar35",
+      "Email": "omar35@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-05T00:00:00Z",
+      "UpdatedAt": "2025-12-05T00:00:00Z"
+    },
+    {
+      "UserID": 3386,
+      "Username": "mariam29",
+      "Email": "mariam29@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-06T00:00:00Z",
+      "UpdatedAt": "2025-12-06T00:00:00Z"
+    },
+    {
+      "UserID": 2779,
+      "Username": "yousef57",
+      "Email": "yousef57@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-07T00:00:00Z",
+      "UpdatedAt": "2025-12-07T00:00:00Z"
+    },
+    {
+      "UserID": 2524,
+      "Username": "noor30",
+      "Email": "noor30@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-08T00:00:00Z",
+      "UpdatedAt": "2025-12-08T00:00:00Z"
+    },
+    {
+      "UserID": 8012,
+      "Username": "khaled79",
+      "Email": "khaled79@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-09T00:00:00Z",
+      "UpdatedAt": "2025-12-09T00:00:00Z"
+    },
+    {
+      "UserID": 1620,
+      "Username": "huda77",
+      "Email": "huda77@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-10T00:00:00Z",
+      "UpdatedAt": "2025-12-10T00:00:00Z"
+    },
+    {
+      "UserID": 1588,
+      "Username": "ali10",
+      "Email": "ali10@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-11T00:00:00Z",
+      "UpdatedAt": "2025-12-11T00:00:00Z"
+    },
+    {
+      "UserID": 2635,
+      "Username": "dana86",
+      "Email": "dana86@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-12T00:00:00Z",
+      "UpdatedAt": "2025-12-12T00:00:00Z"
+    },
+    {
+      "UserID": 4682,
+      "Username": "rami51",
+      "Email": "rami51@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-13T00:00:00Z",
+      "UpdatedAt": "2025-12-13T00:00:00Z"
+    },
+    {
+      "UserID": 4911,
+      "Username": "layla72",
+      "Email": "layla72@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-14T00:00:00Z",
+      "UpdatedAt": "2025-12-14T00:00:00Z"
+    },
+    {
+      "UserID": 9379,
+      "Username": "tariq12",
+      "Email": "tariq12@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-15T00:00:00Z",
+      "UpdatedAt": "2025-12-15T00:00:00Z"
+    },
+    {
+      "UserID": 1534,
+      "Username": "salma24",
+      "Email": "salma24@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-16T00:00:00Z",
+      "UpdatedAt": "2025-12-16T00:00:00Z"
+    },
+    {
+      "UserID": 4357,
+      "Username": "zaid56",
+      "Email": "zaid56@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-17T00:00:00Z",
+      "UpdatedAt": "2025-12-17T00:00:00Z"
+    },
+    {
+      "UserID": 7973,
+      "Username": "farah49",
+      "Email": "farah49@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-18T00:00:00Z",
+      "UpdatedAt": "2025-12-18T00:00:00Z"
+    },
+    {
+      "UserID": 4711,
+      "Username": "hassan40",
+      "Email": "hassan40@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-19T00:00:00Z",
+      "UpdatedAt": "2025-12-19T00:00:00Z"
+    },
+    {
+      "UserID": 8459,
+      "Username": "maya17",
+      "Email": "maya17@example.com",
+      "Usertype": "CITIZEN",
+      "CreatedAt": "2025-12-20T00:00:00Z",
+      "UpdatedAt": "2025-12-20T00:00:00Z"
+    },
+    {
+      "UserID": 5657,
+      "Username": "adam40",
+      "Email": "adam40@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-21T00:00:00Z",
+      "UpdatedAt": "2025-12-21T00:00:00Z"
+    },
+    {
+      "UserID": 1206,
+      "Username": "rana82",
+      "Email": "rana82@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-22T00:00:00Z",
+      "UpdatedAt": "2025-12-22T00:00:00Z"
+    },
+    {
+      "UserID": 3715,
+      "Username": "sami20",
+      "Email": "sami20@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-23T00:00:00Z",
+      "UpdatedAt": "2025-12-23T00:00:00Z"
+    },
+    {
+      "UserID": 8024,
+      "Username": "jana20",
+      "Email": "jana20@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-24T00:00:00Z",
+      "UpdatedAt": "2025-12-24T00:00:00Z"
+    },
+    {
+      "UserID": 6674,
+      "Username": "fadi72",
+      "Email": "fadi72@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-25T00:00:00Z",
+      "UpdatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+      "UserID": 5652,
+      "Username": "nour18",
+      "Email": "nour18@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-26T00:00:00Z",
+      "UpdatedAt": "2025-12-26T00:00:00Z"
+    },
+    {
+      "UserID": 3647,
+      "Username": "amir78",
+      "Email": "amir78@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-27T00:00:00Z",
+      "UpdatedAt": "2025-12-27T00:00:00Z"
+    },
+    {
+      "UserID": 4627,
+      "Username": "reem26",
+      "Email": "reem26@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-28T00:00:00Z",
+      "UpdatedAt": "2025-12-28T00:00:00Z"
+    },
+    {
+      "UserID": 6614,
+      "Username": "bilal26",
+      "Email": "bilal26@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-29T00:00:00Z",
+      "UpdatedAt": "2025-12-29T00:00:00Z"
+    },
+    {
+      "UserID": 2774,
+      "Username": "dina94",
+      "Email": "dina94@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-30T00:00:00Z",
+      "UpdatedAt": "2025-12-30T00:00:00Z"
+    },
+    {
+      "UserID": 2619,
+      "Username": "karim70",
+      "Email": "karim70@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2025-12-31T00:00:00Z",
+      "UpdatedAt": "2025-12-31T00:00:00Z"
+    },
+    {
+      "UserID": 7324,
+      "Username": "leen80",
+      "Email": "leen80@example.com",
+      "Usertype": "WORKER",
+      "CreatedAt": "2026-01-01T00:00:00Z",
+      "UpdatedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "UserID": 2684,
+      "Username": "mahmoud31",
+      "Email": "mahmoud31@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-02T00:00:00Z",
+      "UpdatedAt": "2026-01-02T00:00:00Z"
+    },
+    {
+      "UserID": 6981,
+      "Username": "yara43",
+      "Email": "yara43@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-03T00:00:00Z",
+      "UpdatedAt": "2026-01-03T00:00:00Z"
+    },
+    {
+      "UserID": 6735,
+      "Username": "nasser77",
+      "Email": "nasser77@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-04T00:00:00Z",
+      "UpdatedAt": "2026-01-04T00:00:00Z"
+    },
+    {
+      "UserID": 5433,
+      "Username": "rita87",
+      "Email": "rita87@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-05T00:00:00Z",
+      "UpdatedAt": "2026-01-05T00:00:00Z"
+    },
+    {
+      "UserID": 1811,
+      "Username": "anas64",
+      "Email": "anas64@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-06T00:00:00Z",
+      "UpdatedAt": "2026-01-06T00:00:00Z"
+    },
+    {
+      "UserID": 8627,
+      "Username": "aya37",
+      "Email": "aya37@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-07T00:00:00Z",
+      "UpdatedAt": "2026-01-07T00:00:00Z"
+    },
+    {
+      "UserID": 9885,
+      "Username": "jad79",
+      "Email": "jad79@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-08T00:00:00Z",
+      "UpdatedAt": "2026-01-08T00:00:00Z"
+    },
+    {
+      "UserID": 3145,
+      "Username": "malak98",
+      "Email": "malak98@example.com",
+      "Usertype": "EMPLOYEE",
+      "CreatedAt": "2026-01-09T00:00:00Z",
+      "UpdatedAt": "2026-01-09T00:00:00Z"
+    }
+  ],
+  "Citizens": [
+    {
+      "CitizenID": 507,
+      "UserID": 2924,
+      "FirstName": "Ahmed",
+      "LastName": "Hamdan",
+      "DateOfBirth": "1984-12-07",
+      "Address": "Limassol",
+      "PhoneNumber": "99518373"
+    },
+    {
+      "CitizenID": 200,
+      "UserID": 1509,
+      "FirstName": "Sara",
+      "LastName": "Saleh",
+      "DateOfBirth": "1978-08-17",
+      "Address": "Nicosia",
+      "PhoneNumber": "99359947"
+    },
+    {
+      "CitizenID": 685,
+      "UserID": 5606,
+      "FirstName": "Mohammed",
+      "LastName": "Saleh",
+      "DateOfBirth": "1993-01-11",
+      "Address": "Larnaca",
+      "PhoneNumber": "99680828"
+    },
+    {
+      "CitizenID": 420,
+      "UserID": 5112,
+      "FirstName": "Lina",
+      "LastName": "Khalil",
+      "DateOfBirth": "1977-01-08",
+      "Address": "Kyrenia",
+      "PhoneNumber": "99842225"
+    },
+    {
+      "CitizenID": 969,
+      "UserID": 4757,
+      "FirstName": "Omar",
+      "LastName": "Mahmoud",
+      "DateOfBirth": "2002-01-03",
+      "Address": "Larnaca",
+      "PhoneNumber": "99446479"
+    },
+    {
+      "CitizenID": 763,
+      "UserID": 3386,
+      "FirstName": "Mariam",
+      "LastName": "Omar",
+      "DateOfBirth": "1996-05-08",
+      "Address": "Larnaca",
+      "PhoneNumber": "99608993"
+    },
+    {
+      "CitizenID": 753,
+      "UserID": 2779,
+      "FirstName": "Yousef",
+      "LastName": "Zein",
+      "DateOfBirth": "2004-12-05",
+      "Address": "Limassol",
+      "PhoneNumber": "99698782"
+    },
+    {
+      "CitizenID": 490,
+      "UserID": 2524,
+      "FirstName": "Noor",
+      "LastName": "Omar",
+      "DateOfBirth": "2000-08-08",
+      "Address": "Nicosia",
+      "PhoneNumber": "99526833"
+    },
+    {
+      "CitizenID": 711,
+      "UserID": 8012,
+      "FirstName": "Khaled",
+      "LastName": "Said",
+      "DateOfBirth": "1988-11-04",
+      "Address": "Limassol",
+      "PhoneNumber": "99471507"
+    },
+    {
+      "CitizenID": 316,
+      "UserID": 1620,
+      "FirstName": "Huda",
+      "LastName": "Salem",
+      "DateOfBirth": "1976-12-15",
+      "Address": "Nicosia",
+      "PhoneNumber": "99806073"
+    },
+    {
+      "CitizenID": 841,
+      "UserID": 1588,
+      "FirstName": "Ali",
+      "LastName": "Salem",
+      "DateOfBirth": "1985-12-13",
+      "Address": "Kyrenia",
+      "PhoneNumber": "99939482"
+    },
+    {
+      "CitizenID": 191,
+      "UserID": 2635,
+      "FirstName": "Dana",
+      "LastName": "Nasser",
+      "DateOfBirth": "1992-04-07",
+      "Address": "Limassol",
+      "PhoneNumber": "99570405"
+    },
+    {
+      "CitizenID": 166,
+      "UserID": 4682,
+      "FirstName": "Rami",
+      "LastName": "Mahmoud",
+      "DateOfBirth": "1989-05-06",
+      "Address": "Limassol",
+      "PhoneNumber": "99361941"
+    },
+    {
+      "CitizenID": 797,
+      "UserID": 4911,
+      "FirstName": "Layla",
+      "LastName": "Taha",
+      "DateOfBirth": "1978-09-26",
+      "Address": "Nicosia",
+      "PhoneNumber": "99153045"
+    },
+    {
+      "CitizenID": 353,
+      "UserID": 9379,
+      "FirstName": "Tariq",
+      "LastName": "Qasem",
+      "DateOfBirth": "1980-04-03",
+      "Address": "Limassol",
+      "PhoneNumber": "99526156"
+    },
+    {
+      "CitizenID": 911,
+      "UserID": 1534,
+      "FirstName": "Salma",
+      "LastName": "Ali",
+      "DateOfBirth": "2003-07-07",
+      "Address": "Limassol",
+      "PhoneNumber": "99161483"
+    },
+    {
+      "CitizenID": 416,
+      "UserID": 4357,
+      "FirstName": "Zaid",
+      "LastName": "Jaber",
+      "DateOfBirth": "1983-07-01",
+      "Address": "Famagusta",
+      "PhoneNumber": "99922157"
+    },
+    {
+      "CitizenID": 201,
+      "UserID": 7973,
+      "FirstName": "Farah",
+      "LastName": "Taha",
+      "DateOfBirth": "1998-12-14",
+      "Address": "Paphos",
+      "PhoneNumber": "99921414"
+    },
+    {
+      "CitizenID": 358,
+      "UserID": 4711,
+      "FirstName": "Hassan",
+      "LastName": "Younis",
+      "DateOfBirth": "1979-08-23",
+      "Address": "Kyrenia",
+      "PhoneNumber": "99299122"
+    },
+    {
+      "CitizenID": 223,
+      "UserID": 8459,
+      "FirstName": "Maya",
+      "LastName": "Khalil",
+      "DateOfBirth": "1998-10-02",
+      "Address": "Paphos",
+      "PhoneNumber": "99668532"
+    }
+  ],
+  "Workers": [
+    {
+      "WorkerID": 499,
+      "UserID": 5657,
+      "FirstName": "Adam",
+      "LastName": "Zein",
+      "Department": "Water Services",
+      "HireDate": "2017-01-11",
+      "Specialization": "GARBAGE COLLECTION"
+    },
+    {
+      "WorkerID": 394,
+      "UserID": 1206,
+      "FirstName": "Rana",
+      "LastName": "Khalil",
+      "Department": "Sanitation",
+      "HireDate": "2019-09-28",
+      "Specialization": "ELECTRICIAN"
+    },
+    {
+      "WorkerID": 574,
+      "UserID": 3715,
+      "FirstName": "Sami",
+      "LastName": "Mousa",
+      "Department": "Maintenance",
+      "HireDate": "2018-03-28",
+      "Specialization": "PLUMBER"
+    },
+    {
+      "WorkerID": 760,
+      "UserID": 8024,
+      "FirstName": "Jana",
+      "LastName": "Zein",
+      "Department": "Sanitation",
+      "HireDate": "2020-02-13",
+      "Specialization": "ELECTRICIAN"
+    },
+    {
+      "WorkerID": 964,
+      "UserID": 6674,
+      "FirstName": "Fadi",
+      "LastName": "Zein",
+      "Department": "Sanitation",
+      "HireDate": "2023-02-20",
+      "Specialization": "GARBAGE COLLECTION"
+    },
+    {
+      "WorkerID": 483,
+      "UserID": 5652,
+      "FirstName": "Nour",
+      "LastName": "Mansour",
+      "Department": "Public Works",
+      "HireDate": "2020-05-11",
+      "Specialization": "ROAD MAINTENANCE"
+    },
+    {
+      "WorkerID": 276,
+      "UserID": 3647,
+      "FirstName": "Amir",
+      "LastName": "Jaber",
+      "Department": "Electricity",
+      "HireDate": "2021-03-13",
+      "Specialization": "ELECTRICIAN"
+    },
+    {
+      "WorkerID": 489,
+      "UserID": 4627,
+      "FirstName": "Reem",
+      "LastName": "Mahmoud",
+      "Department": "Sanitation",
+      "HireDate": "2018-08-01",
+      "Specialization": "PLUMBER"
+    },
+    {
+      "WorkerID": 473,
+      "UserID": 6614,
+      "FirstName": "Bilal",
+      "LastName": "Hamdan",
+      "Department": "Maintenance",
+      "HireDate": "2019-05-17",
+      "Specialization": "PLUMBER"
+    },
+    {
+      "WorkerID": 324,
+      "UserID": 2774,
+      "FirstName": "Dina",
+      "LastName": "Jaber",
+      "Department": "Sanitation",
+      "HireDate": "2019-05-12",
+      "Specialization": "ROAD MAINTENANCE"
+    },
+    {
+      "WorkerID": 796,
+      "UserID": 2619,
+      "FirstName": "Karim",
+      "LastName": "Hassan",
+      "Department": "Roads",
+      "HireDate": "2025-11-20",
+      "Specialization": "GARBAGE COLLECTION"
+    },
+    {
+      "WorkerID": 383,
+      "UserID": 7324,
+      "FirstName": "Leen",
+      "LastName": "Nasser",
+      "Department": "Electricity",
+      "HireDate": "2018-11-10",
+      "Specialization": "ELECTRICIAN"
+    }
+  ],
+  "Employees": [
+    {
+      "EmployeeID": 828,
+      "UserID": 2684,
+      "FirstName": "Mahmoud",
+      "LastName": "Nasser",
+      "Position": "Complaint Manager",
+      "HireDate": "2024-12-04"
+    },
+    {
+      "EmployeeID": 809,
+      "UserID": 6981,
+      "FirstName": "Yara",
+      "LastName": "Omar",
+      "Position": "Operations Officer",
+      "HireDate": "2025-05-09"
+    },
+    {
+      "EmployeeID": 773,
+      "UserID": 6735,
+      "FirstName": "Nasser",
+      "LastName": "Farouk",
+      "Position": "Department Supervisor",
+      "HireDate": "2019-06-23"
+    },
+    {
+      "EmployeeID": 183,
+      "UserID": 5433,
+      "FirstName": "Rita",
+      "LastName": "Khalil",
+      "Position": "Service Coordinator",
+      "HireDate": "2020-08-17"
+    },
+    {
+      "EmployeeID": 733,
+      "UserID": 1811,
+      "FirstName": "Anas",
+      "LastName": "Farouk",
+      "Position": "City Officer",
+      "HireDate": "2022-11-03"
+    },
+    {
+      "EmployeeID": 760,
+      "UserID": 8627,
+      "FirstName": "Aya",
+      "LastName": "Nasser",
+      "Position": "Maintenance Manager",
+      "HireDate": "2021-01-02"
+    },
+    {
+      "EmployeeID": 285,
+      "UserID": 9885,
+      "FirstName": "Jad",
+      "LastName": "Jaber",
+      "Position": "Support Officer",
+      "HireDate": "2018-05-21"
+    },
+    {
+      "EmployeeID": 656,
+      "UserID": 3145,
+      "FirstName": "Malak",
+      "LastName": "Taha",
+      "Position": "Field Supervisor",
+      "HireDate": "2022-12-18"
+    }
+  ],
+  "Categories": [
+    {
+      "CategoryID": 30,
+      "CategoryName": "Road Damage",
+      "Description": "Potholes and damaged road surfaces"
+    },
+    {
+      "CategoryID": 68,
+      "CategoryName": "Electricity",
+      "Description": "Power supply and electrical faults"
+    },
+    {
+      "CategoryID": 10,
+      "CategoryName": "Water Supply",
+      "Description": "Water leakage and supply problems"
+    },
+    {
+      "CategoryID": 43,
+      "CategoryName": "Garbage",
+      "Description": "Waste collection and disposal"
+    },
+    {
+      "CategoryID": 74,
+      "CategoryName": "Street Lighting",
+      "Description": "Broken or inactive street lights"
+    },
+    {
+      "CategoryID": 32,
+      "CategoryName": "Public Parks",
+      "Description": "Damaged parks and public spaces"
+    },
+    {
+      "CategoryID": 23,
+      "CategoryName": "Traffic Signals",
+      "Description": "Traffic light and signal faults"
+    },
+    {
+      "CategoryID": 90,
+      "CategoryName": "Drainage",
+      "Description": "Blocked drains and flooding"
+    }
+  ],
+  "Complaints": [
+    {
+      "ComplaintID": 5110,
+      "CitizenID": 507,
+      "WorkerID": 394,
+      "EmployeeID": 809,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-01-01T00:00:00Z",
+      "UpdatedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "ComplaintID": 3777,
+      "CitizenID": 200,
+      "WorkerID": null,
+      "EmployeeID": 760,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Rejected",
+      "CreatedAt": "2026-01-10T00:00:00Z",
+      "UpdatedAt": "2026-01-10T00:00:00Z"
+    },
+    {
+      "ComplaintID": 8673,
+      "CitizenID": 969,
+      "WorkerID": 276,
+      "EmployeeID": 773,
+      "ComplaintText": "The traffic signal is not functioning correctly.",
+      "Status": "Pending",
+      "CreatedAt": "2026-01-19T00:00:00Z",
+      "UpdatedAt": "2026-01-19T00:00:00Z"
+    },
+    {
+      "ComplaintID": 7316,
+      "CitizenID": 191,
+      "WorkerID": null,
+      "EmployeeID": 828,
+      "ComplaintText": "Garbage bins have not been emptied.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-01-28T00:00:00Z",
+      "UpdatedAt": "2026-01-28T00:00:00Z"
+    },
+    {
+      "ComplaintID": 5522,
+      "CitizenID": 490,
+      "WorkerID": 796,
+      "EmployeeID": 809,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-02-06T00:00:00Z",
+      "UpdatedAt": "2026-02-06T00:00:00Z"
+    },
+    {
+      "ComplaintID": 4698,
+      "CitizenID": 797,
+      "WorkerID": 324,
+      "EmployeeID": 773,
+      "ComplaintText": "Water is leaking from an underground pipe.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-02-15T00:00:00Z",
+      "UpdatedAt": "2026-02-15T00:00:00Z"
+    },
+    {
+      "ComplaintID": 6413,
+      "CitizenID": 763,
+      "WorkerID": null,
+      "EmployeeID": 285,
+      "ComplaintText": "Water is leaking from an underground pipe.",
+      "Status": "Pending",
+      "CreatedAt": "2026-02-24T00:00:00Z",
+      "UpdatedAt": "2026-02-24T00:00:00Z"
+    },
+    {
+      "ComplaintID": 2016,
+      "CitizenID": 841,
+      "WorkerID": null,
+      "EmployeeID": 285,
+      "ComplaintText": "The traffic signal is not functioning correctly.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-03-05T00:00:00Z",
+      "UpdatedAt": "2026-03-05T00:00:00Z"
+    },
+    {
+      "ComplaintID": 4852,
+      "CitizenID": 763,
+      "WorkerID": null,
+      "EmployeeID": 809,
+      "ComplaintText": "A large pothole is causing traffic problems.",
+      "Status": "Closed",
+      "CreatedAt": "2026-03-14T00:00:00Z",
+      "UpdatedAt": "2026-03-14T00:00:00Z"
+    },
+    {
+      "ComplaintID": 1625,
+      "CitizenID": 911,
+      "WorkerID": 760,
+      "EmployeeID": 183,
+      "ComplaintText": "The public park equipment is damaged.",
+      "Status": "Closed",
+      "CreatedAt": "2026-03-23T00:00:00Z",
+      "UpdatedAt": "2026-03-23T00:00:00Z"
+    },
+    {
+      "ComplaintID": 6268,
+      "CitizenID": 316,
+      "WorkerID": null,
+      "EmployeeID": 183,
+      "ComplaintText": "A large pothole is causing traffic problems.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-04-01T00:00:00Z",
+      "UpdatedAt": "2026-04-01T00:00:00Z"
+    },
+    {
+      "ComplaintID": 7672,
+      "CitizenID": 753,
+      "WorkerID": 276,
+      "EmployeeID": 760,
+      "ComplaintText": "Street lights are not working at night.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-04-10T00:00:00Z",
+      "UpdatedAt": "2026-04-10T00:00:00Z"
+    },
+    {
+      "ComplaintID": 5486,
+      "CitizenID": 711,
+      "WorkerID": 483,
+      "EmployeeID": null,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Closed",
+      "CreatedAt": "2026-04-19T00:00:00Z",
+      "UpdatedAt": "2026-04-19T00:00:00Z"
+    },
+    {
+      "ComplaintID": 2184,
+      "CitizenID": 841,
+      "WorkerID": 499,
+      "EmployeeID": 809,
+      "ComplaintText": "Water is leaking from an underground pipe.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-04-28T00:00:00Z",
+      "UpdatedAt": "2026-04-28T00:00:00Z"
+    },
+    {
+      "ComplaintID": 4556,
+      "CitizenID": 358,
+      "WorkerID": 964,
+      "EmployeeID": 828,
+      "ComplaintText": "Several street lights need maintenance.",
+      "Status": "Pending",
+      "CreatedAt": "2026-05-07T00:00:00Z",
+      "UpdatedAt": "2026-05-07T00:00:00Z"
+    },
+    {
+      "ComplaintID": 6255,
+      "CitizenID": 797,
+      "WorkerID": 483,
+      "EmployeeID": 760,
+      "ComplaintText": "Several street lights need maintenance.",
+      "Status": "Closed",
+      "CreatedAt": "2026-05-16T00:00:00Z",
+      "UpdatedAt": "2026-05-16T00:00:00Z"
+    },
+    {
+      "ComplaintID": 4583,
+      "CitizenID": 416,
+      "WorkerID": 394,
+      "EmployeeID": 285,
+      "ComplaintText": "Garbage bins have not been emptied.",
+      "Status": "Rejected",
+      "CreatedAt": "2026-05-25T00:00:00Z",
+      "UpdatedAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "ComplaintID": 9279,
+      "CitizenID": 711,
+      "WorkerID": 499,
+      "EmployeeID": 285,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Pending",
+      "CreatedAt": "2026-06-03T00:00:00Z",
+      "UpdatedAt": "2026-06-03T00:00:00Z"
+    },
+    {
+      "ComplaintID": 7582,
+      "CitizenID": 201,
+      "WorkerID": 796,
+      "EmployeeID": 183,
+      "ComplaintText": "A blocked drain is causing water accumulation.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-06-12T00:00:00Z",
+      "UpdatedAt": "2026-06-12T00:00:00Z"
+    },
+    {
+      "ComplaintID": 8617,
+      "CitizenID": 685,
+      "WorkerID": 796,
+      "EmployeeID": 760,
+      "ComplaintText": "The public park equipment is damaged.",
+      "Status": "Rejected",
+      "CreatedAt": "2026-06-21T00:00:00Z",
+      "UpdatedAt": "2026-06-21T00:00:00Z"
+    },
+    {
+      "ComplaintID": 3440,
+      "CitizenID": 420,
+      "WorkerID": 383,
+      "EmployeeID": 733,
+      "ComplaintText": "The traffic signal is not functioning correctly.",
+      "Status": "Rejected",
+      "CreatedAt": "2026-06-30T00:00:00Z",
+      "UpdatedAt": "2026-06-30T00:00:00Z"
+    },
+    {
+      "ComplaintID": 5439,
+      "CitizenID": 797,
+      "WorkerID": 483,
+      "EmployeeID": 285,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-07-09T00:00:00Z",
+      "UpdatedAt": "2026-07-09T00:00:00Z"
+    },
+    {
+      "ComplaintID": 3387,
+      "CitizenID": 969,
+      "WorkerID": 760,
+      "EmployeeID": 285,
+      "ComplaintText": "Water is leaking from an underground pipe.",
+      "Status": "Closed",
+      "CreatedAt": "2026-07-18T00:00:00Z",
+      "UpdatedAt": "2026-07-18T00:00:00Z"
+    },
+    {
+      "ComplaintID": 5140,
+      "CitizenID": 223,
+      "WorkerID": 324,
+      "EmployeeID": 733,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Closed",
+      "CreatedAt": "2026-07-27T00:00:00Z",
+      "UpdatedAt": "2026-07-27T00:00:00Z"
+    },
+    {
+      "ComplaintID": 5404,
+      "CitizenID": 507,
+      "WorkerID": 964,
+      "EmployeeID": 733,
+      "ComplaintText": "A blocked drain is causing water accumulation.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-08-05T00:00:00Z",
+      "UpdatedAt": "2026-08-05T00:00:00Z"
+    },
+    {
+      "ComplaintID": 8119,
+      "CitizenID": 358,
+      "WorkerID": 324,
+      "EmployeeID": 760,
+      "ComplaintText": "There is an exposed electrical cable near the sidewalk.",
+      "Status": "Closed",
+      "CreatedAt": "2026-08-14T00:00:00Z",
+      "UpdatedAt": "2026-08-14T00:00:00Z"
+    },
+    {
+      "ComplaintID": 7643,
+      "CitizenID": 353,
+      "WorkerID": 796,
+      "EmployeeID": 183,
+      "ComplaintText": "There is an exposed electrical cable near the sidewalk.",
+      "Status": "Rejected",
+      "CreatedAt": "2026-08-23T00:00:00Z",
+      "UpdatedAt": "2026-08-23T00:00:00Z"
+    },
+    {
+      "ComplaintID": 7030,
+      "CitizenID": 763,
+      "WorkerID": 796,
+      "EmployeeID": 809,
+      "ComplaintText": "The road surface is damaged near the school.",
+      "Status": "Resolved",
+      "CreatedAt": "2026-09-01T00:00:00Z",
+      "UpdatedAt": "2026-09-01T00:00:00Z"
+    },
+    {
+      "ComplaintID": 4693,
+      "CitizenID": 223,
+      "WorkerID": 483,
+      "EmployeeID": 809,
+      "ComplaintText": "The traffic signal is not functioning correctly.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-09-10T00:00:00Z",
+      "UpdatedAt": "2026-09-10T00:00:00Z"
+    },
+    {
+      "ComplaintID": 3366,
+      "CitizenID": 490,
+      "WorkerID": null,
+      "EmployeeID": 183,
+      "ComplaintText": "A large pothole is causing traffic problems.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-09-19T00:00:00Z",
+      "UpdatedAt": "2026-09-19T00:00:00Z"
+    }
+  ],
+  "ComplaintCategories": [
+    {
+      "ComplaintID": 2016,
+      "CategoryID": 10
+    },
+    {
+      "ComplaintID": 2016,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 2016,
+      "CategoryID": 74
+    },
+    {
+      "ComplaintID": 2184,
+      "CategoryID": 30
+    },
+    {
+      "ComplaintID": 2184,
+      "CategoryID": 32
+    },
+    {
+      "ComplaintID": 3366,
+      "CategoryID": 68
+    },
+    {
+      "ComplaintID": 3387,
+      "CategoryID": 10
+    },
+    {
+      "ComplaintID": 3387,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 3387,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 3440,
+      "CategoryID": 30
+    },
+    {
+      "ComplaintID": 3440,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 3777,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 4556,
+      "CategoryID": 10
+    },
+    {
+      "ComplaintID": 4556,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 4556,
+      "CategoryID": 74
+    },
+    {
+      "ComplaintID": 4693,
+      "CategoryID": 10
+    },
+    {
+      "ComplaintID": 4693,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 4693,
+      "CategoryID": 68
+    },
+    {
+      "ComplaintID": 4852,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 4852,
+      "CategoryID": 90
+    },
+    {
+      "ComplaintID": 5140,
+      "CategoryID": 90
+    },
+    {
+      "ComplaintID": 5404,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 5404,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 5404,
+      "CategoryID": 90
+    },
+    {
+      "ComplaintID": 5439,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 5439,
+      "CategoryID": 32
+    },
+    {
+      "ComplaintID": 5486,
+      "CategoryID": 30
+    },
+    {
+      "ComplaintID": 5486,
+      "CategoryID": 32
+    },
+    {
+      "ComplaintID": 5522,
+      "CategoryID": 10
+    },
+    {
+      "ComplaintID": 6255,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 6255,
+      "CategoryID": 30
+    },
+    {
+      "ComplaintID": 6255,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 6255,
+      "CategoryID": 68
+    },
+    {
+      "ComplaintID": 6268,
+      "CategoryID": 32
+    },
+    {
+      "ComplaintID": 6413,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 7030,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 7643,
+      "CategoryID": 74
+    },
+    {
+      "ComplaintID": 7643,
+      "CategoryID": 90
+    },
+    {
+      "ComplaintID": 7672,
+      "CategoryID": 74
+    },
+    {
+      "ComplaintID": 8119,
+      "CategoryID": 90
+    },
+    {
+      "ComplaintID": 8617,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 8673,
+      "CategoryID": 23
+    },
+    {
+      "ComplaintID": 8673,
+      "CategoryID": 74
+    },
+    {
+      "ComplaintID": 9279,
+      "CategoryID": 43
+    },
+    {
+      "ComplaintID": 9279,
+      "CategoryID": 90
+    }
+  ],
+  "Repairs": [
+    {
+      "RepairID": 9448,
+      "ComplaintID": 6268,
+      "WorkerID": 489,
+      "RepairDescription": "Damaged equipment has been replaced.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-01T00:00:00Z",
+      "UpdatedAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "RepairID": 9185,
+      "ComplaintID": 3777,
+      "WorkerID": 276,
+      "RepairDescription": "Inspected the reported issue.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-02T00:00:00Z",
+      "UpdatedAt": "2026-10-02T00:00:00Z"
+    },
+    {
+      "RepairID": 2589,
+      "ComplaintID": 7030,
+      "WorkerID": 574,
+      "RepairDescription": "Replacement parts have been ordered.",
+      "Status": "Cancelled",
+      "CreatedAt": "2026-10-03T00:00:00Z",
+      "UpdatedAt": "2026-10-03T00:00:00Z"
+    },
+    {
+      "RepairID": 1871,
+      "ComplaintID": 7316,
+      "WorkerID": 964,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Cancelled",
+      "CreatedAt": "2026-10-04T00:00:00Z",
+      "UpdatedAt": "2026-10-04T00:00:00Z"
+    },
+    {
+      "RepairID": 2896,
+      "ComplaintID": 2184,
+      "WorkerID": 489,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Completed",
+      "CreatedAt": "2026-10-05T00:00:00Z",
+      "UpdatedAt": "2026-10-05T00:00:00Z"
+    },
+    {
+      "RepairID": 3604,
+      "ComplaintID": 5404,
+      "WorkerID": 964,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Cancelled",
+      "CreatedAt": "2026-10-06T00:00:00Z",
+      "UpdatedAt": "2026-10-06T00:00:00Z"
+    },
+    {
+      "RepairID": 3721,
+      "ComplaintID": 4698,
+      "WorkerID": 489,
+      "RepairDescription": "Damaged equipment has been replaced.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-07T00:00:00Z",
+      "UpdatedAt": "2026-10-07T00:00:00Z"
+    },
+    {
+      "RepairID": 8016,
+      "ComplaintID": 7316,
+      "WorkerID": 483,
+      "RepairDescription": "Inspected the reported issue.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-08T00:00:00Z",
+      "UpdatedAt": "2026-10-08T00:00:00Z"
+    },
+    {
+      "RepairID": 2140,
+      "ComplaintID": 8673,
+      "WorkerID": 499,
+      "RepairDescription": "Replacement parts have been ordered.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-09T00:00:00Z",
+      "UpdatedAt": "2026-10-09T00:00:00Z"
+    },
+    {
+      "RepairID": 7404,
+      "ComplaintID": 3777,
+      "WorkerID": 324,
+      "RepairDescription": "Replacement parts have been ordered.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-10T00:00:00Z",
+      "UpdatedAt": "2026-10-10T00:00:00Z"
+    },
+    {
+      "RepairID": 7352,
+      "ComplaintID": 4852,
+      "WorkerID": 489,
+      "RepairDescription": "Damaged equipment has been replaced.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-11T00:00:00Z",
+      "UpdatedAt": "2026-10-11T00:00:00Z"
+    },
+    {
+      "RepairID": 8768,
+      "ComplaintID": 2184,
+      "WorkerID": 489,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Completed",
+      "CreatedAt": "2026-10-12T00:00:00Z",
+      "UpdatedAt": "2026-10-12T00:00:00Z"
+    },
+    {
+      "RepairID": 9769,
+      "ComplaintID": 6268,
+      "WorkerID": 324,
+      "RepairDescription": "Replacement parts have been ordered.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-13T00:00:00Z",
+      "UpdatedAt": "2026-10-13T00:00:00Z"
+    },
+    {
+      "RepairID": 5219,
+      "ComplaintID": 8617,
+      "WorkerID": 394,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-14T00:00:00Z",
+      "UpdatedAt": "2026-10-14T00:00:00Z"
+    },
+    {
+      "RepairID": 1288,
+      "ComplaintID": 5404,
+      "WorkerID": 276,
+      "RepairDescription": "Inspected the reported issue.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-15T00:00:00Z",
+      "UpdatedAt": "2026-10-15T00:00:00Z"
+    },
+    {
+      "RepairID": 2976,
+      "ComplaintID": 6255,
+      "WorkerID": 394,
+      "RepairDescription": "Damaged equipment has been replaced.",
+      "Status": "Completed",
+      "CreatedAt": "2026-10-16T00:00:00Z",
+      "UpdatedAt": "2026-10-16T00:00:00Z"
+    },
+    {
+      "RepairID": 9897,
+      "ComplaintID": 2016,
+      "WorkerID": 324,
+      "RepairDescription": "Repair work has been completed.",
+      "Status": "Pending",
+      "CreatedAt": "2026-10-17T00:00:00Z",
+      "UpdatedAt": "2026-10-17T00:00:00Z"
+    },
+    {
+      "RepairID": 5471,
+      "ComplaintID": 7030,
+      "WorkerID": 796,
+      "RepairDescription": "Inspected the reported issue.",
+      "Status": "Completed",
+      "CreatedAt": "2026-10-18T00:00:00Z",
+      "UpdatedAt": "2026-10-18T00:00:00Z"
+    },
+    {
+      "RepairID": 6673,
+      "ComplaintID": 5439,
+      "WorkerID": 499,
+      "RepairDescription": "Maintenance team scheduled a site visit.",
+      "Status": "Cancelled",
+      "CreatedAt": "2026-10-19T00:00:00Z",
+      "UpdatedAt": "2026-10-19T00:00:00Z"
+    },
+    {
+      "RepairID": 2927,
+      "ComplaintID": 6413,
+      "WorkerID": 276,
+      "RepairDescription": "Maintenance team scheduled a site visit.",
+      "Status": "Completed",
+      "CreatedAt": "2026-10-20T00:00:00Z",
+      "UpdatedAt": "2026-10-20T00:00:00Z"
+    },
+    {
+      "RepairID": 5908,
+      "ComplaintID": 1625,
+      "WorkerID": 276,
+      "RepairDescription": "Damaged equipment has been replaced.",
+      "Status": "In Progress",
+      "CreatedAt": "2026-10-21T00:00:00Z",
+      "UpdatedAt": "2026-10-21T00:00:00Z"
+    },
+    {
+      "RepairID": 8223,
+      "ComplaintID": 9279,
+      "WorkerID": 324,
+      "RepairDescription": "Maintenance team scheduled a site visit.",
+      "Status": "Cancelled",
+      "CreatedAt": "2026-10-22T00:00:00Z",
+      "UpdatedAt": "2026-10-22T00:00:00Z"
+    }
+  ]
+}

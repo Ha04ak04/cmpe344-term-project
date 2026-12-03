@@ -1,0 +1,56 @@
+# SmartCity
+
+SmartCity is a municipal complaint and repair frontend for the CMPE344 database project at Cyprus International University. This revision uses the eight-table Modern City schema supplied by the database team.
+
+## Run locally
+
+Use Node.js 22.12 or newer and npm. From the SmartCity project directory run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the Local URL shown by Vite. Choose a sample account on the login screen, then select **Sign in**.
+
+| Workspace | Demo email | Demo password |
+| --- | --- | --- |
+| Employee | employee@smartcity.example | Employee123! |
+| Worker | worker@smartcity.example | Worker123! |
+| Citizen | citizen@smartcity.example | Citizen123! |
+
+The demo aliases map to existing fixture accounts. They leave the source email addresses and account counts intact. Browser sessions are temporary unless Remember me is selected. Reset demo data from the account menu to clear this version's browser-local edits.
+
+## What is included
+
+- Employee workspace for complaint assignment and status, repairs, citizen and employee directories, worker management, user accounts, categories, and seven management analytics.
+- Worker workspace for assigned complaints, individual repairs, and personal performance.
+- Citizen registration, complaint submission with multiple categories, progress tracking, and eligible edits or deletion.
+- Browser-local test data with 40 users, 20 citizens, 12 workers, 8 employees, 8 categories, 30 complaints, 45 complaint-category associations, and 22 repairs. A supplemental demo set adds 8 complaints, 12 category links, and 6 repairs without editing the source fixture.
+- Responsive React and TypeScript UI with TanStack Query/Table, React Router, Tailwind, Radix UI, and Recharts.
+
+`src/app` contains routes, authentication, and layout. `src/features` contains the role workspaces and management pages. `src/types/model.ts` defines the record and request types. `src/services/api` owns the HTTP contract. `src/services/mock` contains the fixture, policy checks, and analytics.
+
+## Checks and deployment
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
+
+`VITE_USE_MOCK_API` defaults to `true`. For HTTP mode, set it to `false` and set `VITE_API_BASE_URL` using `.env.example`. The client uses credentialed HTTP requests. Backend endpoints, authentication, authorization, SQL queries, routines, and database transactions are integration work.
+
+For a Vercel demo, select the Vite preset, use `npm ci` and `npm run build`, and serve `dist`. The existing SPA rewrite config supports direct frontend routes.
+
+## Documentation
+
+- [API contract](docs/API_CONTRACT.md)
+- [Database model and ER diagram](docs/DATABASE_MODEL.md)
+- [Frontend guide](docs/FRONTEND_GUIDE.md)
+- [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Database integration notes](docs/DATABASE_INTEGRATION_NOTES.md)
+- [Schema migration summary](docs/SCHEMA_MIGRATION_SUMMARY.md)
+
