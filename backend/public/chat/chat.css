@@ -1,0 +1,246 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f7f3;
+  --ink: #142b25;
+  --muted: #4c625a;
+  --green: #164b3c;
+  --green-dark: #11392f;
+  --border: #d7e1d9;
+  --accent: #c1e690;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #347746;
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(100% - 2rem, 55rem);
+  margin-inline: auto;
+  padding-block: 1.4rem 2rem;
+}
+
+.topbar, .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-block-end: 1.1rem;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.city-mark {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 0.55rem;
+  background: var(--green-dark);
+}
+
+.city-mark i {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.city-mark i:nth-child(2) {
+  opacity: 0.52;
+}
+
+.language, .suggestions button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--green-dark);
+}
+
+.language {
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.language:hover, .suggestions button:hover {
+  border-color: #9ab8a7;
+  background: #f0f7ef;
+}
+
+.intro {
+  padding: clamp(1.25rem, 4vw, 2.4rem);
+  border-radius: 1.15rem;
+  background: radial-gradient(ellipse at 85% 130%, #2d6d50 0, transparent 63%), var(--green-dark);
+  color: #fff;
+}
+
+.intro h1 {
+  margin: 0;
+  color: #f8fff8;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  font-weight: 730;
+}
+
+.intro p {
+  margin-block: 0.65rem 0;
+  color: #dcebdd;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.chat {
+  margin-block-start: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 2.25rem #17362d0c;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: clamp(13rem, 39vh, 23rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: clamp(0.85rem, 3vw, 1.45rem);
+}
+
+.message {
+  max-width: min(88%, 38rem);
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.assistant {
+  align-self: flex-start;
+  border-start-start-radius: 0.25rem;
+  background: #ebf2ed;
+}
+
+.user {
+  align-self: flex-end;
+  border-start-end-radius: 0.25rem;
+  background: var(--green);
+  color: #fff;
+}
+
+.controls {
+  padding: 0.85rem clamp(0.85rem, 3vw, 1.45rem) 1rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 0.8rem;
+}
+
+.suggestions:empty {
+  display: none;
+}
+
+.suggestions button {
+  padding: 0.4rem 0.62rem;
+  border-radius: 0.55rem;
+  font-size: 0.88rem;
+  text-align: start;
+}
+
+.notice {
+  margin-block: 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notice[data-error="true"] {
+  color: #923c2b;
+}
+
+.composer {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.composer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.62rem;
+  background: #f9fbf8;
+  color: var(--ink);
+}
+
+.composer input::placeholder {
+  color: var(--muted);
+}
+
+.send {
+  min-height: 2.7rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 0.62rem;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+}
+
+.send:hover {
+  background: var(--green-dark);
+}
+
+.send:disabled, .suggestions button:disabled {
+  opacity: 0.65;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

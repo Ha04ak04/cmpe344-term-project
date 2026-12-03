@@ -24,6 +24,51 @@ test('health, readiness, and frontend preflight', async t => {
   assert.equal(options.headers.get('access-control-allow-origin'), 'http://localhost:5173');
 });
 
+test('chat answers project questions in Arabic and English without a database', async t => {
+  const call = await start(t, null);
+  const ask = async (question, options) => {
+    const response = await call('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, ...options }),
+    });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const submission = await ask('كيف أقدّم شكوى؟');
+  assert.equal(submission.topic, 'submit-complaint');
+  assert.equal(submission.language, 'ar');
+  assert.match(submission.answer, /مواطن/);
+  assert.ok(submission.suggestions.length > 0);
+
+  const tracking = await ask('How do I track my complaint?');
+  assert.equal(tracking.topic, 'complaint-status');
+  assert.equal(tracking.language, 'en');
+  assert.match(tracking.answer, /Pending/);
+  assert.equal((await ask('احكيلي أكثر', { topic: tracking.topic })).topic, tracking.topic);
+  assert.equal((await ask('What is the capital of Japan?')).topic, null);
+});
+
+test('chat serves its page and validates public requests', async t => {
+  const call = await start(t, null);
+  const page = await call('/chat');
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get('content-type'), /text\/html/);
+  assert.match(page.headers.get('content-security-policy'), /default-src 'self'/);
+  assert.match(await page.text(), /id="chat-form"/);
+  assert.match((await call('/chat/chat.js')).headers.get('content-type'), /text\/javascript/);
+  assert.match((await call('/chat/chat.css')).headers.get('content-type'), /text\/css/);
+  const badMethod = await call('/api/chat');
+  assert.equal(badMethod.status, 405);
+  assert.equal(badMethod.headers.get('allow'), 'POST');
+  const invalid = await call('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'a'.repeat(401) }),
+  });
+  assert.equal(invalid.status, 400);
+});
+
 test('citizen signs in, submits under their own identity, and signs out', async t => {
   const password = 'testing-password-only';
   const PasswordHash = await hashPassword(password);

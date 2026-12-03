@@ -1,12 +1,35 @@
 import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
 import { authenticate, login } from './auth.js';
+import { chatResponse } from './chat.js';
 import { RequestError } from './http.js';
 import { municipalResponse } from './municipal.js';
 import { operationsResponse } from './operations.js';
 
+const chatAssets = new Map([
+  ['/chat', ['index.html', 'text/html']],
+  ['/chat/', ['index.html', 'text/html']],
+  ['/chat/chat.css', ['chat.css', 'text/css']],
+  ['/chat/chat.js', ['chat.js', 'text/javascript']],
+]);
+const chatPolicy = "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+
 async function route(request, db) {
   const path = request.url.split('?', 1)[0];
   const method = request.method;
+  const asset = chatAssets.get(path);
+  if (asset) {
+    if (method !== 'GET' && method !== 'HEAD') {
+      return [405, { error: 'Method not allowed' }, { Allow: 'GET, HEAD' }];
+    }
+    const [file, mediaType] = asset;
+    const content = await readFile(new URL('../public/chat/' + file, import.meta.url));
+    return [200, content, {
+      'Content-Type': mediaType + '; charset=utf-8',
+      'Content-Security-Policy': chatPolicy,
+    }];
+  }
+  if (path === '/api/chat') return chatResponse(request);
   if (path === '/api/health' || path === '/api/ready') {
     if (method !== 'GET') return [405, { error: 'Method not allowed' }, { Allow: 'GET' }];
     if (path === '/api/health') return [200, { status: 'ok' }];
@@ -72,6 +95,6 @@ export function createApi(database, frontendOrigin) {
 
     const [status, body, extraHeaders] = result;
     response.writeHead(status, { ...headers, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders });
-    response.end(JSON.stringify(body));
+    response.end(Buffer.isBuffer(body) ? body : JSON.stringify(body));
   });
 }
