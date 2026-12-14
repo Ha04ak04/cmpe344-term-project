@@ -24,7 +24,7 @@ test('health, readiness, and frontend preflight', async t => {
   assert.equal(options.headers.get('access-control-allow-origin'), 'http://localhost:5173');
 });
 
-test('chat answers project questions in Arabic and English without a database', async t => {
+test('chat answers project questions in Arabic, English, and Turkish without a database', async t => {
   const call = await start(t, null);
   const ask = async (question, options) => {
     const response = await call('/api/chat', {
@@ -47,6 +47,19 @@ test('chat answers project questions in Arabic and English without a database', 
   assert.match(tracking.answer, /Pending/);
   assert.equal((await ask('احكيلي أكثر', { topic: tracking.topic })).topic, tracking.topic);
   assert.equal((await ask('What is the capital of Japan?')).topic, null);
+
+  const turkish = await ask('Nasıl şikâyet gönderirim?');
+  assert.equal(turkish.topic, 'submit-complaint');
+  assert.equal(turkish.language, 'tr');
+  assert.match(turkish.answer, /Vatandaş hesabınızla/);
+
+  const preferred = await ask('How do I track my complaint?', { language: 'tr' });
+  assert.equal(preferred.topic, 'complaint-status');
+  assert.equal(preferred.language, 'tr');
+  assert.match(preferred.answer, /Beklemede/);
+  assert.ok(preferred.suggestions.some(suggestion => /şikâyet/i.test(suggestion)));
+  assert.equal((await ask('كيف أقدّم شكوى؟', { language: 'en' })).language, 'en');
+  assert.match((await ask('Hava nasıl?', { language: 'tr' })).answer, /güvenilir bir yanıtım yok/);
 });
 
 test('chat serves its page and validates public requests', async t => {
@@ -67,6 +80,12 @@ test('chat serves its page and validates public requests', async t => {
     body: JSON.stringify({ question: 'a'.repeat(401) }),
   });
   assert.equal(invalid.status, 400);
+  const unsupported = await call('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'How do I sign in?', language: 'de' }),
+  });
+  assert.equal(unsupported.status, 400);
 });
 
 test('citizen signs in, submits under their own identity, and signs out', async t => {

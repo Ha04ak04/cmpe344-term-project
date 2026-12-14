@@ -24,7 +24,7 @@ npm start
 
 ## Project chatbot
 
-Start the backend and open `http://localhost:3000/chat`. The chat page works without MySQL or an API key on a server started without `DATABASE_URL`. It matches Arabic and English questions to a built-in knowledge base about the project, including user roles, complaints, repairs, sign-in, and statistics. It gives general guidance and has no access to individual complaints or live records.
+Start the backend and open `http://localhost:3000/chat`. The chat page works without MySQL or an API key on a server started without `DATABASE_URL`. It matches Arabic, English, and Turkish questions to a built-in knowledge base about the project, including user roles, complaints, repairs, sign-in, and statistics. It gives general guidance and has no access to individual complaints or live records.
 
 The project frontend can link to `/chat` on the backend, or send a JSON request to `POST /api/chat`:
 
@@ -32,7 +32,7 @@ The project frontend can link to `/chat` on the backend, or send a JSON request 
 { "question": "كيف أقدّم شكوى؟" }
 ```
 
-Questions can contain up to 400 characters. Optionally send `language` (`ar` or `en`) to select a reply language. The response includes `answer`, `language`, `topic` (or null for an unknown question), and suggested questions in `suggestions`. Send the returned `topic` with a follow-up such as “tell me more” to keep the same subject. For a frontend hosted separately, use the backend URL and set `FRONTEND_ORIGIN` to the frontend origin.
+Questions can contain up to 400 characters. Optionally send `language` (`ar`, `en`, or `tr`) to select a reply language. When omitted, the assistant infers the reply language from the question. The response includes `answer`, `language`, `topic` (or null for an unknown question), and suggested questions in `suggestions`. Send the returned `topic` with a follow-up such as “tell me more” to keep the same subject. For a frontend hosted separately, use the backend URL and set `FRONTEND_ORIGIN` to the frontend origin.
 
 ## Sign-in setup
 
