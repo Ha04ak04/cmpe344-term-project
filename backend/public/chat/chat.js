@@ -14,7 +14,7 @@ const copy = {
     tooLong: 'اختصر سؤالك إلى 400 حرف أو أقل.',
     assistant: 'المساعد',
     user: 'أنت',
-    switchLabel: 'Switch to English',
+    language: 'اللغة',
     questions: ['كيف أقدّم شكوى؟', 'كيف أتابع حالة شكواي؟', 'شو صلاحيات المستخدمين؟'],
   },
   en: {
@@ -32,13 +32,31 @@ const copy = {
     tooLong: 'Keep your question to 400 characters or fewer.',
     assistant: 'Assistant',
     user: 'You',
-    switchLabel: 'التبديل إلى العربية',
+    language: 'Language',
     questions: ['How do I submit a complaint?', 'How do I track my complaint?', 'What can each user role do?'],
+  },
+  tr: {
+    brand: 'Akıllı Şehir Yönetim Sistemi',
+    title: 'Akıllı Şehir Asistanı',
+    subtitle: 'Şikâyet gönderme ve takip, onarım işleri ve kullanıcı yetkileri hakkında soru sorun.',
+    welcome: 'Merhaba! Akıllı Şehir Yönetim Sistemi hakkında nasıl yardımcı olabilirim?',
+    conversation: 'Sohbet',
+    suggestions: 'Önerilen sorular',
+    prompt: 'Sorunuzu yazın',
+    placeholder: 'Sorunuzu buraya yazın…',
+    send: 'Gönder',
+    waiting: 'Yanıt hazırlanıyor…',
+    failed: 'Sorunuz gönderilemedi. Lütfen tekrar deneyin.',
+    tooLong: 'Sorunuzu en fazla 400 karakterle yazın.',
+    assistant: 'Asistan',
+    user: 'Siz',
+    language: 'Dil',
+    questions: ['Nasıl şikâyet gönderirim?', 'Şikâyetimi nasıl takip ederim?', 'Kullanıcı rolleri nelerdir?'],
   },
 };
 
 const byId = id => document.getElementById(id);
-const languageButton = byId('language');
+const languageSelect = byId('language');
 const messages = byId('messages');
 const suggestions = byId('suggestions');
 const notice = byId('notice');
@@ -47,6 +65,7 @@ const sendButton = byId('send');
 const welcome = byId('welcome');
 
 let language = 'ar';
+let selectedLanguage;
 let topic = null;
 let sending = false;
 
@@ -77,21 +96,19 @@ function renderLanguage() {
   byId('question-label').textContent = text.prompt;
   questionInput.placeholder = text.placeholder;
   sendButton.textContent = text.send;
-  languageButton.lang = language === 'ar' ? 'en' : 'ar';
-  languageButton.textContent = language === 'ar' ? 'English' : 'العربية';
-  languageButton.setAttribute('aria-label', text.switchLabel);
+  languageSelect.setAttribute('aria-label', text.language);
   renderSuggestions(text.questions);
 }
 
 function appendMessage(text, sender, messageLanguage) {
   const message = document.createElement('div');
   message.className = 'message ' + sender;
-  message.lang = messageLanguage;
   const speaker = document.createElement('span');
   speaker.className = 'visually-hidden';
-  speaker.textContent = copy[messageLanguage][sender] + ' ';
+  speaker.textContent = copy[language][sender] + ' ';
   const paragraph = document.createElement('p');
   paragraph.dir = 'auto';
+  if (messageLanguage) paragraph.lang = messageLanguage;
   paragraph.textContent = text;
   message.append(speaker, paragraph);
   messages.append(message);
@@ -107,7 +124,7 @@ function setNotice(text, error = false) {
 function setSending(value) {
   sending = value;
   sendButton.disabled = value;
-  languageButton.disabled = value;
+  languageSelect.disabled = value;
   for (const button of suggestions.querySelectorAll('button')) button.disabled = value;
 }
 
@@ -119,7 +136,7 @@ async function sendQuestion(rawQuestion) {
     return;
   }
 
-  const questionLanguage = /\p{Script=Arabic}/u.test(question) ? 'ar' : 'en';
+  const questionLanguage = /\p{Script=Arabic}/u.test(question) ? 'ar' : undefined;
   const shouldFocusInput = document.activeElement !== questionInput;
   questionInput.value = '';
   appendMessage(question, 'user', questionLanguage);
@@ -130,13 +147,13 @@ async function sendQuestion(rawQuestion) {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, language: questionLanguage, ...(topic && { topic }) }),
+      body: JSON.stringify({ question, language: selectedLanguage, ...(topic && { topic }) }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error('Chat request failed');
 
     const result = await response.json();
-    const answerLanguage = result.language === 'ar' ? 'ar' : 'en';
+    const answerLanguage = Object.hasOwn(copy, result.language) ? result.language : language;
     appendMessage(result.answer, 'assistant', answerLanguage);
     topic = result.topic;
     renderSuggestions(result.suggestions.length ? result.suggestions : copy[answerLanguage].questions);
@@ -150,8 +167,10 @@ async function sendQuestion(rawQuestion) {
   }
 }
 
-languageButton.addEventListener('click', () => {
-  language = language === 'ar' ? 'en' : 'ar';
+languageSelect.addEventListener('change', () => {
+  if (!Object.hasOwn(copy, languageSelect.value)) return;
+  selectedLanguage = languageSelect.value;
+  language = selectedLanguage;
   setNotice('');
   renderLanguage();
 });

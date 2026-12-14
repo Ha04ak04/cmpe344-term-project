@@ -6,7 +6,10 @@ import { AppRoutes } from './router'
 import { mock,resetDemo } from '../services/mock/service'
 import { demoAccounts } from '../services/mock/seed'
 beforeEach(resetDemo)
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.removeItem('smartcity.chat.language')
+})
 function open(path:string){
   const client=new QueryClient({defaultOptions:{queries:{retry:false}}})
   render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><AppRoutes/></MemoryRouter></QueryClientProvider>)
@@ -60,4 +63,16 @@ it('opens the resident workspace after citizen sign-in', async () => {
   expect(await screen.findByRole('heading', { name:/^Welcome,/ })).toBeTruthy()
   expect(screen.getByRole('link', { name:'My Complaints' })).toBeTruthy()
   expect(screen.queryByRole('link', { name:'Analytics' })).toBeNull()
+})
+
+it('updates the dashboard and navigation when the account language changes', async () => {
+  await mock.login({...demoAccounts[2],remember:false})
+  open('/')
+  expect(await screen.findByRole('heading', { name:/^Welcome,/ })).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox', { name:'Language' }), { target:{ value:'ar' } })
+  expect(screen.getByRole('heading', { name:/^أهلًا،/ })).toBeTruthy()
+  expect(screen.getByRole('link', { name:'شكاواي' })).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox', { name:'اللغة' }), { target:{ value:'tr' } })
+  expect(screen.getByRole('heading', { name:/^Hoş geldiniz,/ })).toBeTruthy()
+  expect(screen.getByRole('link', { name:'Şikâyetlerim' })).toBeTruthy()
 })

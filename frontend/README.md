@@ -21,6 +21,14 @@ Open the Local URL shown by Vite. Choose a sample account on the login screen, t
 
 The demo aliases map to existing fixture accounts. They leave the source email addresses and account counts intact. Browser sessions are temporary unless Remember me is selected. Reset demo data from the account menu to clear this version's browser-local edits.
 
+## Language and SmartCity assistant
+
+Choose Arabic, English, or Turkish from the language selector beside your account or on the sign-in page. It updates the interface and the assistant, and Arabic uses a right-to-left layout. User-entered content such as names and complaint descriptions stays in its original language. Auto displays the interface in English and lets the assistant infer the language of each question.
+
+The chat icon in the bottom-right corner opens the assistant on the current page. Its language selector shares the same preference. Start the project's backend to answer questions. Chat works in frontend demo mode and does not need MySQL or an account.
+
+Vite proxies `/api/chat` to `http://127.0.0.1:3000` by default. If the backend uses another local port, set `CHAT_BACKEND_URL` in the frontend's `.env.local` and restart Vite. For a separately hosted frontend, set `VITE_CHAT_API_URL` to the backend's full `/api/chat` URL before building, and set the backend's `FRONTEND_ORIGIN` to the frontend's origin.
+
 ## What is included
 
 - Employee workspace for complaint assignment and status, repairs, citizen and employee directories, worker management, user accounts, categories, and seven management analytics.

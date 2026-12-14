@@ -10,7 +10,10 @@ import { ProfilePage } from '../features/profile/page'
 import { Problem } from '../components/shared'
 import { ServiceError } from '../services/api/contract'
 import { permissions } from '../types/model'
+import { useI18n } from '../lib/i18n'
+import { shellCatalog } from '../lib/i18n-shell'
 export function AppRoutes(){
+  const { t } = useI18n(shellCatalog)
   return <Routes>
     <Route path="/login" element={<Auth/>}/>
     <Route path="/register" element={<Auth register/>}/>
@@ -34,8 +37,8 @@ export function AppRoutes(){
         <Route path="analytics" element={<AnalyticsPage/>}/>
       </Route>
       <Route element={<Gate roles={['WORKER']}/>}><Route path="performance" element={<PersonalDashboard performance/>}/></Route>
-      <Route path="403" element={<Problem error={new ServiceError(403,'You do not have access to this page.')}/>}/>
-      <Route path="*" element={<Problem error={new ServiceError(404,'The address does not match a SmartCity page.')}/>}/>
+      <Route path="403" element={<Problem error={new ServiceError(403,t('You do not have access to this page.'))}/>}/>
+      <Route path="*" element={<Problem error={new ServiceError(404,t('The address does not match a SmartCity page.'))}/>}/>
     </Route>
   </Routes>
 }
