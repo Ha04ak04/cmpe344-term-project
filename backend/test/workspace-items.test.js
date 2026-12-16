@@ -82,7 +82,7 @@ test('invalid worker status transition and complaint deletion conflicts roll bac
     { sql: /^DELETE FROM ComplaintCategories/, values: [10], result: {} },
     { sql: /^DELETE FROM Complaints/, values: [10], error: Object.assign(new Error('Referenced'), { code: 'ER_ROW_IS_REFERENCED_2' }) },
   ]);
-  await assert.rejects(workspaceItemsResponse(request('DELETE'), '/complaints/10', linked.db, employee), {
+  await assert.rejects(workspaceItemsResponse(request('DELETE'), '/complaints/10', linked.db, { ...employee, IsAdmin: 1 }), {
     status: 422, message: 'Remove or detach linked repairs before deleting this complaint.',
   });
   assert.deepEqual(linked.lifecycle, ['connect', 'begin', 'rollback', 'release']);

@@ -36,6 +36,7 @@ export async function municipalResponse(request, path, database, user) {
       !(method === 'POST' && role === 'CITIZEN' && user.CitizenID)) {
     return [403, { error: 'Permission denied' }];
   }
+  if (method === 'DELETE' && !user.IsAdmin) return [403, { error: 'Administrator access is required' }];
   const scope = role === 'EMPLOYEE' ? '' : role === 'CITIZEN' ? 'CitizenID = ?' : 'WorkerID = ?';
   const scopeValues = scope ? [role === 'CITIZEN' ? user.CitizenID : user.WorkerID] : [];
 

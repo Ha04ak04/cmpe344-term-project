@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createDatabase } from '../src/db.js';
 
-const schemaFiles = ['001_schema.mysql.sql', '002_api_sessions.mysql.sql'];
+const schemaFiles = ['001_schema.mysql.sql', '002_api_sessions.mysql.sql', '003_system_admins.mysql.sql'];
 const generatedIds = [
   'Users.UserID', 'Citizens.CitizenID', 'Workers.WorkerID', 'Employees.EmployeeID',
   'Complaints.ComplaintID', 'Categories.CategoryID', 'Repairs.RepairID',

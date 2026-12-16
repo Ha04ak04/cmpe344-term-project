@@ -74,7 +74,8 @@ export async function authenticate(request, db, sessionToken) {
   if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
   const tokenHash = digest(token);
   const [[user]] = await db.execute(
-    `SELECT u.UserID, u.Username, u.Email, u.Usertype, c.CitizenID, w.WorkerID, e.EmployeeID
+    `SELECT u.UserID, u.Username, u.Email, u.Usertype, c.CitizenID, w.WorkerID, e.EmployeeID,
+            EXISTS(SELECT 1 FROM SystemAdmins a WHERE a.UserID = u.UserID) AS IsAdmin
      FROM ApiSessions s JOIN Users u ON u.UserID = s.UserID
      LEFT JOIN Citizens c ON c.UserID = u.UserID
      LEFT JOIN Workers w ON w.UserID = u.UserID

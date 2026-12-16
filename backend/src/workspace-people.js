@@ -163,6 +163,7 @@ export async function createEmployee(db, input) {
 export async function sessionForUser(db, userId) {
   const row = await first(db, `
     SELECT u.UserID, u.Username, u.Email, u.CreatedAt, u.UpdatedAt, u.Usertype,
+           EXISTS(SELECT 1 FROM SystemAdmins a WHERE a.UserID = u.UserID) AS IsAdmin,
            c.CitizenID, w.WorkerID, e.EmployeeID,
            COALESCE(c.FirstName, w.FirstName, e.FirstName) AS FirstName,
            COALESCE(c.LastName, w.LastName, e.LastName) AS LastName,
@@ -185,6 +186,7 @@ export async function sessionForUser(db, userId) {
     user: pick(users.fields),
     profile: pick(resource.fields),
     role,
+    is_admin: Boolean(row.IsAdmin),
     full_name: `${row.FirstName} ${row.LastName}`,
   };
 }
@@ -279,6 +281,10 @@ export async function workspacePeopleResponse(request, path, db, user) {
     : (resource === users ? 'GET, PATCH, DELETE' : 'GET, PATCH');
   if (!allow.split(', ').includes(method)) return methodNotAllowed(allow);
   if (user.Usertype !== 'EMPLOYEE') throw new RequestError(403, 'Management access is required.');
+
+  if ((resource === employees || resource === users) && !user.IsAdmin) {
+    throw new RequestError(403, 'Administrator access is required.');
+  }
 
   if (method === 'POST') {
     const input = await readJson(request);
