@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js",
+    "db:create-employee": "node --env-file-if-exists=.env scripts/create-employee.js",
     "set-password": "node --env-file-if-exists=.env scripts/set-password.js"
   },
   "dependencies": {

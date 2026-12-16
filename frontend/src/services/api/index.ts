@@ -6,17 +6,16 @@ const base=(import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/,'')
 let expired=()=>{}
 export function onSessionExpired(callback:()=>void){expired=callback}
 async function request<T>(path:string,method='GET',body?:unknown,signal?:AbortSignal):Promise<T>{
-  const response=await fetch(base+'/api/'+path,{method,signal,credentials:'include',headers:body===undefined ? undefined : {'Content-Type':'application/json'},body:body===undefined ? undefined : JSON.stringify(body)})
+  const response=await fetch(base+'/api/workspace/'+path,{method,signal,credentials:'include',headers:body===undefined ? undefined : {'Content-Type':'application/json'},body:body===undefined ? undefined : JSON.stringify(body)})
   if(!response.ok){
     if(response.status===401 && !path.startsWith('auth/')) expired()
-    const error=await response.json().catch(()=>null) as {message?:string}|null
-    throw new ServiceError(response.status,error?.message ?? 'Request failed ('+response.status+').')
+    const error=await response.json().catch(()=>null) as {error?:string;message?:string}|null
+    throw new ServiceError(response.status,error?.message ?? error?.error ?? 'Request failed ('+response.status+').')
   }
   return response.status===204 ? undefined as T : response.json() as Promise<T>
 }
 const write=<T,>(key:string,body:unknown,id?:number)=>request<T>(id===undefined ? key : key+'/'+id,id===undefined ? 'POST':'PATCH',body)
 const analytics=<T,>(key:string,signal?:AbortSignal)=>request<T>('analytics/'+key,'GET',undefined,signal)
-// Adapt backend casing and response envelopes here once the HTTP contract is final.
 const http:CityApi={
   async me(signal){try{return await request('auth/me','GET',undefined,signal)}catch(error){if(error instanceof ServiceError && error.status===401)return null;throw error}},
   login:input=>request('auth/login','POST',input),register:input=>request('auth/register','POST',input),logout:()=>request('auth/logout','POST'),

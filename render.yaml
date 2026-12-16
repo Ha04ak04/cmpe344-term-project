@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cmpe344-smartcity
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && npm install --omit=dev --no-package-lock
+    startCommand: npm --prefix backend start
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: ">=24 <25"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: VITE_USE_MOCK_API
+        value: "false"
+      - key: DATABASE_URL
+        sync: false

@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
       target: CHAT_BACKEND_URL || 'http://127.0.0.1:3000',
       changeOrigin: true,
     },
+    '/api/workspace/': CHAT_BACKEND_URL || 'http://127.0.0.1:3000',
   }
   return {
     plugins: [react(), tailwind()],

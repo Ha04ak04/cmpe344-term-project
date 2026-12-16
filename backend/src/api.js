@@ -5,6 +5,7 @@ import { chatResponse } from './chat.js';
 import { RequestError } from './http.js';
 import { municipalResponse } from './municipal.js';
 import { operationsResponse } from './operations.js';
+import { workspaceResponse } from './workspace.js';
 
 const chatAssets = new Map([
   ['/chat', ['index.html', 'text/html']],
@@ -14,7 +15,7 @@ const chatAssets = new Map([
 ]);
 const chatPolicy = "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
 
-async function route(request, db) {
+async function route(request, db, frontend, frontendOrigin) {
   const path = request.url.split('?', 1)[0];
   const method = request.method;
   const asset = chatAssets.get(path);
@@ -35,15 +36,19 @@ async function route(request, db) {
     if (path === '/api/health') return [200, { status: 'ok' }];
     if (!db) return [503, { status: 'database_not_configured' }];
     try {
-      await db.query('SELECT 1');
+      await db.query('SELECT 1 FROM ApiSessions LIMIT 1');
       return [200, { status: 'ready' }];
     } catch {
       return [503, { status: 'database_unavailable' }];
     }
   }
 
-  if (!path.startsWith('/api/')) return [404, { error: 'Route not found' }];
+  if (!path.startsWith('/api/')) {
+    const result = path === '/api' || path.startsWith('/chat/') ? null : await frontend?.(path, method);
+    return result ?? [404, { error: 'Route not found' }];
+  }
   if (!db) return [503, { error: 'Database is not configured' }];
+  if (path.startsWith('/api/workspace/')) return workspaceResponse(request, path, db, frontendOrigin);
   if (path === '/api/auth/login') {
     if (method !== 'POST') return [405, { error: 'Method not allowed' }, { Allow: 'POST' }];
     return login(request, db);
@@ -66,11 +71,14 @@ async function route(request, db) {
     [404, { error: 'Route not found' }];
 }
 
-export function createApi(database, frontendOrigin) {
+export function createApi(database, frontendOrigin, frontend) {
   return createServer(async (request, response) => {
     const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Origin' };
     const sameOrigin = frontendOrigin && request.headers.origin === frontendOrigin;
-    if (sameOrigin) headers['Access-Control-Allow-Origin'] = frontendOrigin;
+    if (sameOrigin) {
+      headers['Access-Control-Allow-Origin'] = frontendOrigin;
+      headers['Access-Control-Allow-Credentials'] = 'true';
+    }
     if (request.method === 'OPTIONS' && sameOrigin) {
       response.writeHead(204, {
         ...headers,
@@ -82,7 +90,7 @@ export function createApi(database, frontendOrigin) {
 
     let result;
     try {
-      result = await route(request, database);
+      result = await route(request, database, frontend, frontendOrigin);
     } catch (error) {
       if (error instanceof RequestError) result = [error.status, { error: error.message }];
       else if (['ER_NO_REFERENCED_ROW_2', 'ER_ROW_IS_REFERENCED_2', 'ER_DUP_ENTRY'].includes(error.code)) {
@@ -95,6 +103,6 @@ export function createApi(database, frontendOrigin) {
 
     const [status, body, extraHeaders] = result;
     response.writeHead(status, { ...headers, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders });
-    response.end(Buffer.isBuffer(body) ? body : JSON.stringify(body));
+    response.end(status === 204 ? undefined : Buffer.isBuffer(body) ? body : JSON.stringify(body));
   });
 }
