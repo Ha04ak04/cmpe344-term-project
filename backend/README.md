@@ -74,3 +74,8 @@ For repairs, POST requires `repairId`, `workerId` and `repairDescription`. PUT u
 The five statistical reports are `complaint-statuses`, `category-volume`, `worker-repairs`, `monthly-complaints`, and `complaints-without-repairs`.
 
 Read responses use the team's column names. Complaint, repair and directory lists return up to 100 records. Deleting a complaint with dependent records returns `409`.
+
+Team SQL reports are available to signed-in employees at GET /api/workspace/reports/{name}:
+complaint-details, complaints-by-status, complaints-by-category, worker-assignments,
+repair-details, open-complaints, citizens-above-average, employee-assignments,
+workers-without-repairs, and complaints-with-multiple-categories.

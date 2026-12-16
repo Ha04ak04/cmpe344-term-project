@@ -142,3 +142,37 @@ JOIN ComplaintCategories CC
 GROUP BY C.ComplaintID, C.ComplaintText
 HAVING COUNT(CC.CategoryID) > 1
 ORDER BY TotalCategories DESC;
+
+
+-- Monthly complaints
+SELECT DATE_FORMAT(CreatedAt, '%Y-%m') AS Month, COUNT(*) AS Total
+FROM Complaints WHERE CreatedAt IS NOT NULL
+GROUP BY DATE_FORMAT(CreatedAt, '%Y-%m') ORDER BY Month;
+
+-- Repair status totals
+SELECT Status, COUNT(*) AS Total FROM Repairs GROUP BY Status;
+
+-- Complaints without repairs
+SELECT COUNT(*) AS Total FROM Complaints c
+WHERE NOT EXISTS (SELECT 1 FROM Repairs r WHERE r.ComplaintID = c.ComplaintID);
+
+-- Completed repairs by worker
+SELECT w.WorkerID, w.FirstName, w.LastName, COUNT(r.RepairID) AS Total
+FROM Workers w LEFT JOIN Repairs r ON r.WorkerID = w.WorkerID AND r.Status = 'Completed'
+GROUP BY w.WorkerID, w.FirstName, w.LastName ORDER BY Total DESC;
+
+-- Worker workload above average
+WITH Workload AS (
+  SELECT w.WorkerID, w.FirstName, w.LastName, COUNT(c.ComplaintID) AS Total
+  FROM Workers w LEFT JOIN Complaints c ON c.WorkerID = w.WorkerID
+  GROUP BY w.WorkerID, w.FirstName, w.LastName
+)
+SELECT * FROM Workload WHERE Total > (SELECT AVG(Total) FROM Workload)
+ORDER BY Total DESC;
+
+-- Open repairs by worker
+SELECT w.WorkerID, w.FirstName, w.LastName, COUNT(r.RepairID) AS Total
+FROM Workers w LEFT JOIN Repairs r ON r.WorkerID = w.WorkerID
+  AND r.Status IN ('Pending', 'In Progress')
+GROUP BY w.WorkerID, w.FirstName, w.LastName
+ORDER BY Total DESC;
