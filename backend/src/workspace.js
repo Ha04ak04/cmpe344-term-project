@@ -1,3 +1,4 @@
+import { teamReportsResponse } from './team-reports.js';
 import { authRateLimit, authenticate, issueSession, login } from './auth.js';
 import { readJson, RequestError } from './http.js';
 import { registerCitizen, sessionForUser, workspacePeopleResponse } from './workspace-people.js';
@@ -77,7 +78,8 @@ export async function workspaceResponse(request, path, db, frontendOrigin) {
     throw new RequestError(403, 'Account profile unavailable.');
   }
 
-  return (await workspacePeopleResponse(request, route, db, user)) ??
+  return (await teamReportsResponse(request, route, db, user)) ??
+    (await workspacePeopleResponse(request, route, db, user)) ??
     (await workspaceItemsResponse(request, route, db, user)) ??
     (await workspaceAnalyticsResponse(request, route, db, user)) ??
     [404, { error: 'Route not found' }];
