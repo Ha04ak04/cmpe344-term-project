@@ -63,6 +63,7 @@ async function repairResponse(request, db, user, match) {
   if (!employee) return denied;
 
   if (method === 'DELETE') {
+    if (!user.IsAdmin) return denied;
     const [deleted] = await db.execute('DELETE FROM Repairs WHERE RepairID = ?', [id]);
     return deleted.affectedRows ? [200, { repairId: id }] : missing;
   }

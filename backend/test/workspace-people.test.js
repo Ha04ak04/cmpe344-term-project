@@ -51,7 +51,7 @@ test('people reads are scoped and the account routes exclude password hashes', a
   assert.deepEqual(await workspacePeopleResponse({ method: 'GET' }, '/users', db, citizen),
     [200, { items: [identity], total: 1 }]);
   assert.deepEqual(await sessionForUser(db, citizen.UserID),
-    { user: identity, profile, role: 'CITIZEN', full_name: 'Ada Yılmaz' });
+    { user: identity, profile, role: 'CITIZEN', is_admin: false, full_name: 'Ada Yılmaz' });
   await assert.rejects(workspacePeopleResponse({ method: 'GET' }, '/citizens/99', db, citizen), { status: 404 });
   await assert.rejects(workspacePeopleResponse({ method: 'PATCH' }, '/citizens/21', db, citizen), { status: 403 });
 });
@@ -113,6 +113,6 @@ test('an unsuccessful subtype write rolls back account creation', async () => {
     profile,
   };
   await assert.rejects(workspacePeopleResponse(request('POST', input), '/users',
-    { getConnection: async () => connection }, employee), /test profile write failure/);
+    { getConnection: async () => connection }, { ...employee, IsAdmin: 1 }), /test profile write failure/);
   assert.deepEqual(calls, ['begin', 'rollback', 'release']);
 });

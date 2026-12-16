@@ -49,7 +49,7 @@ function complaintScope(user, alias = 'c') {
 function scopeFor(resource, user) {
   if (resource === complaints) return complaintScope(user, 'item');
   if (resource === repairs && user.Usertype === 'WORKER') return { clause: 'item.WorkerID = ?', values: [user.WorkerID] };
-  if (resource === repairs && user.Usertype === 'CITIZEN') return { clause: '1 = 0', values: [] };
+  if (resource === repairs && user.Usertype === 'CITIZEN') return { clause: 'item.ComplaintID IN (SELECT ComplaintID FROM Complaints WHERE CitizenID = ?)', values: [user.CitizenID] };
   return unrestricted;
 }
 
@@ -284,15 +284,31 @@ async function entityResponse(request, db, user, resource, id) {
   if (method === 'GET') return id === null ? listItems(db, resource, scope) : [200, await fetchItem(db, resource, id, scope)];
 
   if (resource === complaints) {
+    if (user.Usertype === 'WORKER' && method === 'PATCH') {
+      const input = await readJson(request);
+      const status = itemStatus(input.Status, complaintStatuses, undefined);
+      assert(status !== undefined && status !== null, 422, 'Select a valid status.');
+      return transaction(db, async connection => {
+        await fetchItem(connection, complaints, id, scope, true);
+        await connection.execute('UPDATE Complaints SET Status = ?, UpdatedAt = CURRENT_TIMESTAMP WHERE ComplaintID = ?', [status, id]);
+        return [200, await fetchItem(connection, complaints, id, scope)];
+      });
+    }
     assert(isManager(user) || user.Usertype === 'CITIZEN', 403, 'Your role cannot write complaints.');
-    if (method === 'DELETE') return deleteComplaint(db, user, id, scope);
+    if (method === 'DELETE') {
+      assert(user.IsAdmin, 403, 'Administrator access is required.');
+      return deleteComplaint(db, user, id, scope);
+    }
     return saveComplaint(db, user, id, await readJson(request), scope);
   }
 
   if (resource === repairs) {
     assert(isManager(user) || (user.Usertype === 'WORKER' && method === 'PATCH'),
       403, 'You can only update your own repairs.');
-    if (method === 'DELETE') return deleteItem(db, repairs, id);
+    if (method === 'DELETE') {
+      assert(user.IsAdmin, 403, 'Administrator access is required.');
+      return deleteItem(db, repairs, id);
+    }
     return saveRepair(db, user, id, await readJson(request), scope);
   }
 
