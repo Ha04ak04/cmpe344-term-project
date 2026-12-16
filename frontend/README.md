@@ -49,7 +49,7 @@ npm run build
 npm run preview
 ```
 
-`VITE_USE_MOCK_API` defaults to `true`. For HTTP mode, set it to `false` and set `VITE_API_BASE_URL` using `.env.example`. The client uses credentialed HTTP requests. Backend endpoints, authentication, authorization, SQL queries, routines, and database transactions are integration work.
+`VITE_USE_MOCK_API` defaults to `true`. Set it to `false` for a workspace that uses MySQL through the backend. Vite forwards `/api/workspace` and `/api/chat` to the backend configured by `CHAT_BACKEND_URL`. On Render, serve the frontend and backend from the same origin for cookie-based sessions. See [database setup](../backend/README.md#local-setup).
 
 For a Vercel demo, select the Vite preset, use `npm ci` and `npm run build`, and serve `dist`. The existing SPA rewrite config supports direct frontend routes.
 

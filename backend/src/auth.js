@@ -21,13 +21,7 @@ async function verifyPassword(password, hash) {
 
 const activeLogins = new Map();
 
-export async function login(request, db) {
-  const { email, password } = await readJson(request);
-  if (typeof email !== 'string' || !email.trim() || email.length > 100 ||
-      typeof password !== 'string' || !password || password.length > 256) {
-    return [400, { error: 'Valid email and password are required' }];
-  }
-
+export function authRateLimit(request) {
   const address = request.socket.remoteAddress;
   const now = Date.now();
   for (const [key, limit] of activeLogins) {
@@ -39,28 +33,46 @@ export async function login(request, db) {
   }
   limit.count += 1;
   activeLogins.set(address, limit);
+  return null;
+}
+
+export async function login(request, db, credentials) {
+  const { email, password } = credentials ?? await readJson(request);
+  if (typeof email !== 'string' || !email.trim() || email.length > 100 ||
+      typeof password !== 'string' || !password || password.length > 256) {
+    return [400, { error: 'Valid email and password are required' }];
+  }
+  const limited = authRateLimit(request);
+  if (limited) return limited;
 
   const [[user]] = await db.execute('SELECT UserID, PasswordHash FROM Users WHERE Email = ?', [email.trim()]);
   if (!(await verifyPassword(password, user?.PasswordHash))) {
     return [401, { error: 'Invalid email or password' }];
   }
 
-  const token = randomBytes(32).toString('base64url');
-  await db.execute('DELETE FROM ApiSessions WHERE UserID = ? AND ExpiresAt <= CURRENT_TIMESTAMP', [user.UserID]);
-  const [created] = await db.execute(
-    `INSERT INTO ApiSessions (TokenHash, UserID, ExpiresAt)
-     SELECT ?, UserID, CURRENT_TIMESTAMP + INTERVAL 8 HOUR
-     FROM Users WHERE UserID = ? AND BINARY PasswordHash = ?`,
-    [digest(token), user.UserID, user.PasswordHash],
-  );
-  if (!created.affectedRows) return [401, { error: 'Invalid email or password' }];
+  const token = await issueSession(db, user.UserID, user.PasswordHash);
+  if (!token) return [401, { error: 'Invalid email or password' }];
   return [200, { token, tokenType: 'Bearer', expiresIn: 28800 }];
 }
 
-export async function authenticate(request, db) {
-  const match = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(request.headers.authorization ?? '');
-  if (!match) return null;
-  const tokenHash = digest(match[1]);
+export async function issueSession(db, userId, passwordHash) {
+  const token = randomBytes(32).toString('base64url');
+  await db.execute('DELETE FROM ApiSessions WHERE UserID = ? AND ExpiresAt <= CURRENT_TIMESTAMP', [userId]);
+  const verifyHash = passwordHash !== undefined;
+  const [created] = await db.execute(
+    `INSERT INTO ApiSessions (TokenHash, UserID, ExpiresAt)
+     SELECT ?, UserID, CURRENT_TIMESTAMP + INTERVAL 8 HOUR
+     FROM Users WHERE UserID = ?` + (verifyHash ? ' AND BINARY PasswordHash = ?' : ''),
+    verifyHash ? [digest(token), userId, passwordHash] : [digest(token), userId],
+  );
+  return created.affectedRows ? token : null;
+}
+
+export async function authenticate(request, db, sessionToken) {
+  const bearer = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(request.headers.authorization ?? '')?.[1];
+  const token = sessionToken ?? bearer;
+  if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
+  const tokenHash = digest(token);
   const [[user]] = await db.execute(
     `SELECT u.UserID, u.Username, u.Email, u.Usertype, c.CitizenID, w.WorkerID, e.EmployeeID
      FROM ApiSessions s JOIN Users u ON u.UserID = s.UserID

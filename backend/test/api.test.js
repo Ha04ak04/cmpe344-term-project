@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { createApi } from '../src/api.js';
 import { hashPassword } from '../src/auth.js';
+import { createFrontendHandler } from '../src/frontend.js';
 
-async function start(t, db) {
-  const server = createApi(db, 'http://localhost:5173');
+async function start(t, db, frontend) {
+  const server = createApi(db, 'http://localhost:5173', frontend);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
@@ -14,6 +18,7 @@ async function start(t, db) {
 
 test('health, readiness, and frontend preflight', async t => {
   const call = await start(t, null);
+  assert.equal((await call('/')).status, 404);
   assert.equal((await call('/api/health')).status, 200);
   assert.equal((await call('/api/ready')).status, 503);
   const options = await call('/api/complaints', {
@@ -22,6 +27,76 @@ test('health, readiness, and frontend preflight', async t => {
   });
   assert.equal(options.status, 204);
   assert.equal(options.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+});
+
+test('production frontend serves known routes, assets and chat on the API origin', async t => {
+  const fixture = await mkdtemp(join(tmpdir(), 'smartcity-frontend-'));
+  t.after(() => rm(fixture, { recursive: true, force: true }));
+  const dist = join(fixture, 'dist');
+  const assets = join(dist, 'assets');
+  const outside = join(fixture, 'outside');
+  await mkdir(assets, { recursive: true });
+  await mkdir(outside);
+  const index = '<!doctype html><div id="root"></div>';
+  await writeFile(join(dist, 'index.html'), index);
+  await writeFile(join(dist, 'smartcity.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  await writeFile(join(assets, 'index-built.js'), 'export {};');
+  await writeFile(join(assets, 'theme.css'), 'body{margin:0}');
+  await writeFile(join(assets, 'inter.woff2'), 'test font');
+  await writeFile(join(outside, 'outside.js'), 'not a public asset');
+  let junctionCreated = false;
+  try {
+    await symlink(outside, join(dist, 'linked'), 'junction');
+    junctionCreated = true;
+  } catch (error) {
+    if (!['EACCES', 'ENOTSUP', 'EPERM'].includes(error.code)) throw error;
+    t.diagnostic('This environment does not permit creating a linked fixture directory.');
+  }
+
+  const call = await start(t, null, await createFrontendHandler(dist));
+  for (const route of ['/', '/login', '/profile/', '/complaints/42?view=timeline', '/repairs/3/edit']) {
+    const page = await call(route);
+    assert.equal(page.status, 200, route);
+    assert.match(page.headers.get('content-type'), /^text\/html/);
+    assert.equal(await page.text(), index);
+  }
+  for (const [path, type] of [
+    ['/assets/index-built.js', 'text/javascript; charset=utf-8'],
+    ['/assets/theme.css', 'text/css; charset=utf-8'],
+    ['/assets/inter.woff2', 'font/woff2'],
+    ['/smartcity.svg', 'image/svg+xml'],
+  ]) {
+    const asset = await call(path, { method: 'HEAD' });
+    assert.equal(asset.status, 200, path);
+    assert.equal(asset.headers.get('content-type'), type);
+    assert.equal(await asset.text(), '');
+    assert.ok(Number(asset.headers.get('content-length')) > 0);
+  }
+  assert.equal(await (await call('/assets/index-built.js')).text(), 'export {};');
+  const missingPaths = ['/unknown-page', '/assets/missing.js', '/%2e%2e%2foutside/outside.js'];
+  if (junctionCreated) missingPaths.push('/linked/outside.js');
+  for (const missing of missingPaths) {
+    assert.equal((await call(missing)).status, 404, missing);
+  }
+  const postPage = await call('/login', { method: 'POST' });
+  assert.equal(postPage.status, 405);
+  assert.equal(postPage.headers.get('allow'), 'GET, HEAD');
+
+  assert.equal((await call('/api/health')).status, 200);
+  assert.match(await (await call('/chat')).text(), /id="chat-form"/);
+  const chat = await call('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'How do I track my complaint?' }),
+  });
+  assert.equal(chat.status, 200);
+  assert.equal((await chat.json()).topic, 'complaint-status');
+});
+
+test('production frontend fails clearly when the frontend build is missing', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'smartcity-no-build-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await assert.rejects(createFrontendHandler(directory), /SERVE_FRONTEND=true requires a built frontend/);
 });
 
 test('chat answers project questions in Arabic, English, and Turkish without a database', async t => {
