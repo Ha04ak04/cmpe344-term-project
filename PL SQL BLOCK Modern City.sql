@@ -1,144 +1,81 @@
--- Display complaints with citizen, worker, and employee information
-SELECT
-    C.ComplaintID,
-    CI.FirstName AS CitizenFirstName,
-    CI.LastName AS CitizenLastName,
-    W.FirstName AS WorkerFirstName,
-    W.LastName AS WorkerLastName,
-    E.FirstName AS EmployeeFirstName,
-    E.LastName AS EmployeeLastName,
-    C.ComplaintText,
-    C.Status,
-    C.CreatedAt
-FROM Complaints C
-LEFT JOIN Citizens CI ON C.CitizenID = CI.CitizenID
-LEFT JOIN Workers W ON C.WorkerID = W.WorkerID
-LEFT JOIN Employees E ON C.EmployeeID = E.EmployeeID;
+-- MySQL examples for the Smart City project.
+-- The first function and trigger are already installed on Railway.
+-- The additional examples are not installed on the live database.
+-- Run this file only on a fresh test database with the project schema.
 
+-- Count a citizen's complaints.
+CREATE FUNCTION count_citizen_complaints(p_citizen_id INT)
+RETURNS BIGINT
+NOT DETERMINISTIC
+READS SQL DATA
+SQL SECURITY INVOKER
+RETURN (SELECT COUNT(*) FROM Complaints WHERE CitizenID = p_citizen_id);
 
--- Count complaints by status
-SELECT
-    Status,
-    COUNT(*) AS TotalComplaints
-FROM Complaints
-GROUP BY Status
-ORDER BY TotalComplaints DESC;
+-- Store complaint status changes.
+CREATE TABLE IF NOT EXISTS ComplaintStatusHistory (
+  HistoryID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  ComplaintID INT NOT NULL,
+  OldStatus VARCHAR(20),
+  NewStatus VARCHAR(20),
+  ChangedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_complaint_history (ComplaintID, ChangedAt)
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
+-- Log a complaint status change.
+CREATE TRIGGER log_complaint_status_change
+AFTER UPDATE ON Complaints
+FOR EACH ROW
+INSERT INTO ComplaintStatusHistory (ComplaintID, OldStatus, NewStatus)
+SELECT NEW.ComplaintID, OLD.Status, NEW.Status
+WHERE NOT (OLD.Status <=> NEW.Status);
 
--- Count complaints in each category
-SELECT
-    Cat.CategoryName,
-    COUNT(CC.ComplaintID) AS TotalComplaints
-FROM Categories Cat
-LEFT JOIN ComplaintCategories CC
-    ON Cat.CategoryID = CC.CategoryID
-GROUP BY Cat.CategoryID, Cat.CategoryName
-ORDER BY TotalComplaints DESC;
+-- Count a citizen's open complaints.
+CREATE FUNCTION count_citizen_open_complaints(p_citizen_id INT)
+RETURNS BIGINT
+NOT DETERMINISTIC
+READS SQL DATA
+SQL SECURITY INVOKER
+RETURN (SELECT COUNT(*) FROM Complaints
+        WHERE CitizenID = p_citizen_id AND Status IN ('Pending', 'In Progress'));
 
+-- Count a worker's open repairs.
+CREATE FUNCTION count_worker_open_repairs(p_worker_id INT)
+RETURNS BIGINT
+NOT DETERMINISTIC
+READS SQL DATA
+SQL SECURITY INVOKER
+RETURN (SELECT COUNT(*) FROM Repairs
+        WHERE WorkerID = p_worker_id AND Status IN ('Pending', 'In Progress'));
 
--- Count assigned complaints for each worker
-SELECT
-    W.WorkerID,
-    W.FirstName,
-    W.LastName,
-    W.Specialization,
-    COUNT(C.ComplaintID) AS AssignedComplaints
-FROM Workers W
-LEFT JOIN Complaints C ON W.WorkerID = C.WorkerID
-GROUP BY
-    W.WorkerID,
-    W.FirstName,
-    W.LastName,
-    W.Specialization
-ORDER BY AssignedComplaints DESC;
+-- Store repair status changes.
+CREATE TABLE IF NOT EXISTS RepairStatusHistory (
+  HistoryID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  RepairID INT NOT NULL,
+  OldStatus VARCHAR(20),
+  NewStatus VARCHAR(20),
+  ChangedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_repair_history (RepairID, ChangedAt)
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
+-- Log a repair status change.
+CREATE TRIGGER log_repair_status_change
+AFTER UPDATE ON Repairs
+FOR EACH ROW
+INSERT INTO RepairStatusHistory (RepairID, OldStatus, NewStatus)
+SELECT NEW.RepairID, OLD.Status, NEW.Status
+WHERE NOT (OLD.Status <=> NEW.Status);
 
--- Display repair details with complaint and worker information
-SELECT
-    R.RepairID,
-    R.RepairDescription,
-    R.Status AS RepairStatus,
-    C.ComplaintID,
-    C.ComplaintText,
-    W.FirstName AS WorkerFirstName,
-    W.LastName AS WorkerLastName
-FROM Repairs R
-LEFT JOIN Complaints C ON R.ComplaintID = C.ComplaintID
-JOIN Workers W ON R.WorkerID = W.WorkerID;
+-- Trim complaint text before saving.
+CREATE TRIGGER trim_new_complaint_text
+BEFORE INSERT ON Complaints
+FOR EACH ROW
+SET NEW.ComplaintText = TRIM(NEW.ComplaintText);
 
+-- Try the functions with IDs in the test database.
+SELECT count_citizen_complaints(507) AS TotalComplaints;
+SELECT count_citizen_open_complaints(507) AS OpenComplaints;
+SELECT count_worker_open_repairs(276) AS OpenRepairs;
 
--- Display pending and in-progress complaints
-SELECT
-    ComplaintID,
-    ComplaintText,
-    Status,
-    CreatedAt
-FROM Complaints
-WHERE Status IN ('Pending', 'In Progress')
-ORDER BY CreatedAt ASC;
-
-
--- Display citizens with more complaints than the average
-SELECT
-    CI.CitizenID,
-    CI.FirstName,
-    CI.LastName,
-    COUNT(C.ComplaintID) AS TotalComplaints
-FROM Citizens CI
-JOIN Complaints C ON CI.CitizenID = C.CitizenID
-GROUP BY CI.CitizenID, CI.FirstName, CI.LastName
-HAVING COUNT(C.ComplaintID) > (
-    SELECT AVG(ComplaintCount)
-    FROM (
-        SELECT COUNT(C2.ComplaintID) AS ComplaintCount
-        FROM Citizens CI2
-        LEFT JOIN Complaints C2
-            ON CI2.CitizenID = C2.CitizenID
-        GROUP BY CI2.CitizenID
-    ) AS CitizenCounts
-)
-ORDER BY TotalComplaints DESC;
-
-
--- Count complaints managed by each employee
-SELECT
-    E.EmployeeID,
-    E.FirstName,
-    E.LastName,
-    E.Position,
-    COUNT(C.ComplaintID) AS ManagedComplaints
-FROM Employees E
-LEFT JOIN Complaints C ON E.EmployeeID = C.EmployeeID
-GROUP BY
-    E.EmployeeID,
-    E.FirstName,
-    E.LastName,
-    E.Position
-ORDER BY ManagedComplaints DESC;
-
-
--- Find workers who have not performed any repairs
-SELECT
-    W.WorkerID,
-    W.FirstName,
-    W.LastName,
-    W.Specialization
-FROM Workers W
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Repairs R
-    WHERE R.WorkerID = W.WorkerID
-);
-
-
--- Display complaints associated with multiple categories
-SELECT
-    C.ComplaintID,
-    C.ComplaintText,
-    COUNT(CC.CategoryID) AS TotalCategories
-FROM Complaints C
-JOIN ComplaintCategories CC
-    ON C.ComplaintID = CC.ComplaintID
-GROUP BY C.ComplaintID, C.ComplaintText
-HAVING COUNT(CC.CategoryID) > 1
-ORDER BY TotalCategories DESC;
+-- View recorded changes.
+SELECT * FROM ComplaintStatusHistory ORDER BY HistoryID DESC;
+SELECT * FROM RepairStatusHistory ORDER BY HistoryID DESC;
