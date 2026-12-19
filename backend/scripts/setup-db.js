@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createDatabase } from '../src/db.js';
 
-const schemaFiles = ['001_schema.mysql.sql', '002_api_sessions.mysql.sql', '003_system_admins.mysql.sql'];
+const schemaFiles = ['001_schema.mysql.sql', '002_api_sessions.mysql.sql', '003_system_admins.mysql.sql', '004_complaint_history.mysql.sql'];
 const generatedIds = [
   'Users.UserID', 'Citizens.CitizenID', 'Workers.WorkerID', 'Employees.EmployeeID',
   'Complaints.ComplaintID', 'Categories.CategoryID', 'Repairs.RepairID',
@@ -14,6 +14,22 @@ export async function initializeDatabase(db) {
     const sql = await readFile(new URL('../sql/' + file, import.meta.url), 'utf8');
     const statements = sql.replace(/^--.*$/gm, '').split(';').map(statement => statement.trim()).filter(Boolean);
     for (const statement of statements) await db.query(statement);
+  }
+
+  const routines = [
+    { type: 'FUNCTION', name: 'count_citizen_complaints', file: 'count_citizen_complaints.mysql.sql' },
+    { type: 'TRIGGER', name: 'log_complaint_status_change', file: 'log_complaint_status_change.mysql.sql' },
+  ];
+  for (const routine of routines) {
+    const sql = routine.type === 'TRIGGER'
+      ? 'SELECT TRIGGER_NAME FROM INFORMATION_SCHEMA.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE() AND TRIGGER_NAME = ?'
+      : 'SELECT ROUTINE_NAME FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA = DATABASE() AND ROUTINE_TYPE = ? AND ROUTINE_NAME = ?';
+    const values = routine.type === 'TRIGGER' ? [routine.name] : [routine.type, routine.name];
+    const [existing] = await db.execute(sql, values);
+    if (!existing.length) {
+      const create = await readFile(new URL('../sql/' + routine.file, import.meta.url), 'utf8');
+      await db.query(create.replace(/^--.*$/gm, '').trim());
+    }
   }
 
   const [columns] = await db.execute(

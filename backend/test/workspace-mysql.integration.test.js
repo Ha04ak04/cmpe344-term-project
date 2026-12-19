@@ -28,6 +28,8 @@ test('workspace persists account, complaint, assignment, repair, and analytics i
     ...employee, FirstName: 'Test', LastName: 'Employee', HireDate: '2024-01-01',
   });
 
+  await db.execute('INSERT INTO SystemAdmins (UserID) VALUES (?)', [employeeId]);
+
   const api = createApi(db);
   api.listen(0, '127.0.0.1');
   await once(api, 'listening');

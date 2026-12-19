@@ -176,3 +176,11 @@ FROM Workers w LEFT JOIN Repairs r ON r.WorkerID = w.WorkerID
   AND r.Status IN ('Pending', 'In Progress')
 GROUP BY w.WorkerID, w.FirstName, w.LastName
 ORDER BY Total DESC;
+
+-- Count one citizen's complaints
+SELECT count_citizen_complaints(507) AS TotalComplaints;
+
+-- Show complaint status history
+SELECT HistoryID, ComplaintID, OldStatus, NewStatus, ChangedAt
+FROM ComplaintStatusHistory
+ORDER BY HistoryID DESC;

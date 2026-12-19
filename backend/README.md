@@ -79,3 +79,13 @@ Team SQL reports are available to signed-in employees at GET /api/workspace/repo
 complaint-details, complaints-by-status, complaints-by-category, worker-assignments,
 repair-details, open-complaints, citizens-above-average, employee-assignments,
 workers-without-repairs, and complaints-with-multiple-categories.
+
+## Complaint function and trigger
+
+Run `npm run db:setup` with `DATABASE_URL` set to install the history table, function and trigger. The setup checks whether each database object already exists and does not replace existing definitions. MySQL must allow the database user to create functions and triggers.
+
+- `SELECT count_citizen_complaints(507);` returns the number of complaints for citizen 507.
+- `log_complaint_status_change` adds a row to `ComplaintStatusHistory` whenever an existing complaint's status actually changes, including changes to or from NULL. Inserts and updates that leave the status unchanged do not add history. Audit rows are retained if a complaint is deleted.
+- `SELECT * FROM ComplaintStatusHistory ORDER BY HistoryID DESC;` shows recorded changes. Changes are recorded only after the trigger is installed; earlier history is unavailable.
+
+Run `SMARTCITY_TEST_DATABASE_URL` against a disposable MySQL database and execute `node --test test/function-trigger.mysql.integration.test.js` from the backend folder to check both objects. Use a disposable database because the test initializes the schema.
