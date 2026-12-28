@@ -13,11 +13,11 @@ npm run dev
 
 Open the Local URL shown by Vite. Choose a sample account on the login screen, then select **Sign in**.
 
-| Workspace | Demo email | Demo password |
-| --- | --- | --- |
-| Employee | employee@smartcity.example | Employee123! |
-| Worker | worker@smartcity.example | Worker123! |
-| Citizen | citizen@smartcity.example | Citizen123! |
+| Workspace | Demo email                 | Demo password |
+| --------- | -------------------------- | ------------- |
+| Employee  | employee@smartcity.example | Employee123!  |
+| Worker    | worker@smartcity.example   | Worker123!    |
+| Citizen   | citizen@smartcity.example  | Citizen123!   |
 
 The demo aliases map to existing fixture accounts. They leave the source email addresses and account counts intact. Browser sessions are temporary unless Remember me is selected. Reset demo data from the account menu to clear this version's browser-local edits.
 
@@ -61,4 +61,3 @@ For a Vercel demo, select the Vite preset, use `npm ci` and `npm run build`, and
 - [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
 - [Database integration notes](docs/DATABASE_INTEGRATION_NOTES.md)
 - [Schema migration summary](docs/SCHEMA_MIGRATION_SUMMARY.md)
-
